@@ -1,0 +1,48 @@
+/* VSB creates a wrapper around a component in some template modes. */
+#ls-scenes,#ls-scenes>div,#ls-join>div:not(.group-number){display:contents}
+#ls-scenes img:nth-of-type(n+4){display:none}
+#ls-about p span {white-space:normal}
+#ls-about img {max-width:100%;height:auto}
+#ls-about .v_news_content {overflow-wrap:anywhere}
+#ls-join img,.app-view img{object-fit:contain}
+.ls-feed{display:none}
+.ls-archive{display:flex;gap:.8em;align-items:baseline;justify-content:space-between}
+.ls-archive a,.ls-details,.ls-feed a{color:var(--ice);white-space:nowrap}
+.ls-archive a:hover,.ls-details:hover,.ls-feed a:hover{text-decoration:underline}
+.project-list{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#22508b33 transparent}
+.project-list button{flex:none}
+.ls-no-image,.ls-empty{display:grid;place-items:center;font-size:clamp(14px,1.2vw,22px);background:radial-gradient(#143055,#071426);color:#adc7e8}
+.ls-empty{height:32vh;border:1px solid var(--line);border-radius:16px}
+.ls-no-image{aspect-ratio:1.6;width:calc(100% - 2 * var(--inset));margin:auto}
+#flight-board .ls-unmapped :is(.fb-position,.fb-trail,#fb-target,#fb-route){display:none}
+#flight-board .ls-unmapped .fb-navigation{width:auto}
+#flight-board .ls-unmapped .fb-status{background:#041025bb;padding:.4em .6em}
+#flight-board .boarding-row>*{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#ls-alumni-note:empty{display:none}
+#ls-join,#ls-about,.project-story,#group-text,#traveller{overflow-wrap:anywhere}
+@media(max-width:800px){
+  .project-list button{white-space:normal;overflow-wrap:anywhere}
+}
+/* Static view for the initial editor preview, disabled or missing JavaScript. */
+.ls-static :is(.switcher,#sound,.menu,.halo-dock,.filters,.showcase,.qr-hint,#copy-qq,[data-quiz],.code-tip,.section-head p,#studio-photo span){display:none!important}
+.ls-static #departments,.ls-static #alumni{height:auto;display:block;overflow:visible;padding-block:3rem}
+.ls-static #departments .section-head{position:static;transform:none;margin:0 auto 1.5rem;max-width:none;width:86%;pointer-events:auto}
+.ls-static .ls-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:1.5rem}
+.ls-static .ls-feed :is(.ls-team,.ls-project){line-height:1.8}
+.ls-static .ls-feed p{color:var(--light);font-size:15px}
+.ls-static .ls-feed h3{font-size:20px;margin:.6em 0 .3em}
+.ls-static .ls-feed span{display:inline-block;font-size:14px;margin-right:.85em;color:var(--ice)}
+.ls-static .ls-feed img{width:100%;height:auto;border:1px solid var(--line)}
+.ls-static #ls-graduates{display:block;overflow:auto;max-height:none}
+.ls-static .ls-graduate{border-bottom:1px solid var(--line);padding:.65em 0;display:grid;grid-template-columns:1fr 1.2fr .8fr 1fr .9fr 1.4fr}
+.ls-static .ls-graduate span{color:var(--light)}
+.ls-static .ls-graduate .ls-name{font-weight:600;color:white}
+.ls-static #alumni .disclaimer{margin-top:1em}
+@media(max-width:720px){
+  .ls-static .ls-graduate{grid-template-columns:1fr 1.25fr 1fr}
+  .ls-static .ls-graduate span{font-size:12px}
+}
+
+
+/* Keep quiz choices stationary during rapid answer changes. */
+#detail.questions[open]{animation:none}

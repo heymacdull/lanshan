@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>蓝山监控台 · 服务监测面板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px "PingFang SC","Microsoft YaHei",sans-serif;color:#eff6ff;background:#0a101b;-webkit-font-smoothing:antialiased;--panel:#101b2b;--rule:#223449;--muted:#99abc5;--green:#41e4b7;font-variant-numeric:tabular-nums}
+header,header div,h2,.row,.actions,.actions span,.metric,.legend,.legend span,.health,aside,.service,.status,.name,.zone{display:flex;align-items:center}
+aside{position:fixed;top:0;left:0;bottom:0;width:76px;border-right:1px solid var(--rule);background:#0e1726;flex-direction:column;gap:15px}
+aside div{width:44px;height:44px;color:#8096b4;display:grid;place-items:center}
+aside .current{color:#75e4cf;background:#153b42;border-radius:9px}
+aside .profile{margin-top:auto;margin-bottom:20px;border:1px solid #344c66;background:#1e3249;border-radius:50%;font:700 14px Arial;width:35px;height:35px;color:#c0d8f7}
+svg{display:block}
+header,main{margin-left:76px}
+header{height:66px;padding:0 31px;background:#0c1523;border-bottom:1px solid var(--rule);gap:19px}
+header b{font-size:21px;font-weight:800;letter-spacing:.04em}
+header small{color:#839bb7;font-size:16px}header i{color:#4c627c;font:22px Arial}
+.zone{gap:9px;font-size:14px;color:#bdcee2;text-transform:uppercase;background:#152738;border:1px solid #273d53;padding:7px 12px;border-radius:6px;margin-left:auto}
+.zone i,.status i{display:block;border-radius:50%;background:var(--green);width:7px;height:7px;box-shadow:0 0 8px #46e8c252}
+header em{display:block;width:1px;height:20px;background:#2b3d55}
+main{padding:21px 30px}
+.row{justify-content:space-between}
+h1,h2{margin:0;font-size:24px;letter-spacing:.025em}
+h2{font-size:17px;font-weight:650;gap:10px}
+h2 small{font:500 14px ui-monospace,monospace;color:var(--muted)}
+.actions{gap:14px;color:#bed0eb;font-size:14px}.actions span{gap:9px}
+.actions .bordered{padding:8px 12px;background:#142134;border:1px solid #2a4058;border-radius:6px;color:#cedceb}
+.top{margin:18px 0;display:grid;grid-template-columns:244px 1fr;gap:18px;height:242px}
+.panel{border-radius:10px;border:1px solid var(--rule);background:var(--panel);overflow:hidden}
+.summary{display:grid;grid-template-rows:repeat(3,1fr)}
+.metric{padding:0 18px;justify-content:space-between;gap:10px}
+.metric+.metric{border-top:1px solid var(--rule)}
+.metric label{color:#a7bcd6;font-size:14px}
+.metric strong{font:700 26px 'SF Mono',Menlo,monospace;letter-spacing:-.045em;display:block;margin-top:3px}
+.metric strong span{color:#b9cce4;font-size:16px;margin-left:.2em}
+.metric em{color:var(--green);font-style:normal;font-size:13px;background:#133938;padding:4px 9px;border-radius:4px}
+.spark-panel{padding:17px 22px 13px}
+.legend{gap:19px;color:#c1d1e6;font-size:14px}
+.legend i{display:block;width:19px;height:3px;border-radius:1px}
+.legend span{gap:7px}
+#series{width:100%;overflow:visible;height:183px;margin-top:6px}
+.tabletop{height:49px;padding:0 19px;display:flex;align-items:center;justify-content:space-between}
+.tabletop div{font-size:13px;color:var(--muted)}
+.service{display:grid;grid-template-columns:25% 14% 15% 14% 14% 18%;height:42px;padding:0 20px;font-size:15px;color:#cddbef;border-top:1px solid var(--rule)}
+.service.head{height:35px;font-size:13px;color:var(--muted);background:#142134}
+.name{gap:11px;color:#e5eefb;font-weight:550}
+.name svg{color:#83aad3}
+.status{gap:8px;color:var(--green);font-size:14px}
+.mono{font:14px Menlo,ui-monospace,monospace}
+</style>
+<aside>
+ <svg style="margin:15px 0 18px" width="42" height="42" viewBox="0 0 42 42"><rect width="42" height="42" fill="#4be6c7" rx="12"/><path d="M6 22h7l5-11 6 20 4-9h8" fill="none" stroke="#0b2332" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="current"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+ <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12H21M6 8H10M6 16H10"/></svg></div>
+ <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4V20H21M8 15L12 10L15 13L20 6"/></svg></div>
+ <div><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 7H16M8 11H16M8 15H13"/></svg></div>
+ <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 10a6 6 0 0 1 12 0Q18 15 21 17H3Q6 15 6 10ZM10 20Q12 23 14 20"/></svg></div>
+ <div class="profile">LS</div>
+</aside>
+<header><b>蓝山监控台</b><i>/</i><small>服务监测面板</small><div class="zone"><i></i>生产环境<svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3L7 8L12 3"/></svg></div><em></em>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8b9ce" stroke-width="1.9" stroke-linecap="round"><path d="M3 6H14M18 6H21M3 17H6M10 17H21"/><circle cx="16" cy="6" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></header>
+<main>
+<div class="row">
+<h1>服务总览</h1>
+<div class="actions">
+<span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#8ba7c8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8A7 7 0 1 0 17 13M17 2V8H11"/></svg>每 30 秒刷新</span>
+<span class="bordered"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 5V10L14 12"/></svg>最近 1 小时<svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3L7 8L12 3"/></svg></span>
+</div>
+</div>
+<div class="top">
+ <div class="summary panel">
+  <div class="metric"><div><label>在线服务</label><strong>5<span>/ 5</span></strong></div><em>全部正常</em></div>
+  <div class="metric"><div><label>请求速率</label><strong>1,284<span>req/s</span></strong></div><div id="mini"></div></div>
+  <div class="metric"><div><label>平均响应时间</label><strong>56<span>ms</span></strong></div><div id="mini2"></div></div>
+ </div>
+ <div class="panel spark-panel">
+  <div class="row"><h2>响应时间趋势 <small>ms</small></h2>
+   <div class="legend"><span><i style="background:#45dfc2"></i>平均值</span><span><i style="background:#648bff"></i>P95</span></div>
+  </div>
+  <svg id="series" viewBox="0 0 700 181"></svg>
+ </div>
+</div>
+<div class="panel">
+<div class="tabletop"><h2>服务列表 <small>5</small></h2><div>最后更新　14:00:00</div></div>
+<div class="service head"><span>服务名称</span><span>状态</span><span>可用率</span><span>响应时间</span><span>错误率</span><span>延迟趋势</span></div>
+<div id="services"></div>
+</div>
+</main>
+<script>
+let seed=42;
+const rand=()=>((seed=(seed*16807)%2147483647)/2147483647);
+const points=(vals,width,height,max,min=0)=>vals.map((v,i)=>[Math.round(i*width/(vals.length-1)*10)/10,Math.round(height*(1-(v-min)/(max-min))*10)/10].join(',')).join(' ');
+const samples=Array.from({length:145},(_,i)=>Math.round(47+rand()*18+Math.sin(i*.29)*6+((i>46&&i<56)||(i>91&&i<99)?16:0)+(i===95?25:0)));
+samples[144]=56;
+const high=samples.map((v,i)=>Math.round(v*1.4+rand()*23+9+(i===52?14:0)));
+const line=points(samples,645,137,200),upper=points(high,645,137,200);
+document.querySelector('#series').innerHTML=`
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#34dfbf" stop-opacity=".27"/><stop offset="1" stop-color="#34dfbf" stop-opacity="0"/></linearGradient><linearGradient id="p" x2="0" y2="1"><stop stop-color="#648bff" stop-opacity=".14"/><stop offset="1" stop-color="#648bff" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(38,14)" font-size="13" font-family="Menlo,monospace" fill="#92a9c4">
+${[0,50,100,150,200].map(n=>`<path d="M0 ${137-n*.685}h645" stroke="#293b54" stroke-dasharray="4 3"/><text text-anchor="end" x="-11" y="${141-n*.685}">${n}</text>`).join('')}
+${['13:00','13:10','13:20','13:30','13:40','13:50','14:00'].map((n,i)=>`<text x="${i*107.5}" y="160" text-anchor="middle">${n}</text>`).join('')}
+<polygon points="0,137 ${upper} 645,137" fill="url(#p)"/>
+<polygon points="0,137 ${line} 645,137" fill="url(#g)"/>
+<polyline points="${upper}" fill="none" stroke="#648bff" stroke-width="2.3" stroke-linejoin="round"/>
+<polyline points="${line}" fill="none" stroke="#45dfc2" stroke-width="2.3" stroke-linejoin="round"/>
+<circle cx="645" cy="${137-.685*56}" r="4" fill="#45dfc2"/>
+<circle cx="645" cy="${137-.685*high[144]}" r="4" fill="#648bff"/>
+</g>`;
+function spark(n,w,c){
+  const vals=Array.from({length:n},(_,i)=>rand()*12+5+Math.sin(i*.42)*3+(rand()>.9?5:0));
+  return `<svg width="${w}" height="28"><polyline points="${points(vals,w,28,28)}" stroke="${c}" stroke-width="1.75" stroke-linejoin="round" fill="none"/></svg>`
+}
+document.querySelector('#mini').innerHTML=spark(19,66,'#648bff');
+document.querySelector('#mini2').innerHTML=spark(21,66,'#45dfc2');
+const data=[['课表查询','99.99',42,'0.01'],['空教室查询','100.00',36,'0.00'],['统一认证','99.99',68,'0.01'],['成绩查询','99.98',79,'0.02'],['考试安排','99.99',55,'0.01']];
+document.querySelector('#services').innerHTML=data.map(([name,uptime,ms,errors])=>`<div class="service"><div class="name"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2L18 6V14L10 18L2 14V6L10 2ZM2 6L10 10L18 6M10 10V18"/></svg>${name}</div><span class="status"><i></i>正常</span><span class="mono">${uptime}%</span><span class="mono">${ms} ms</span><span class="mono">${errors}%</span>${spark(47,151,'#41dfba')}</div>`).join('');
+</script>
+</html>

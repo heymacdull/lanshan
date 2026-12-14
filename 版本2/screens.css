@@ -1,0 +1,282 @@
+/* The document stays the only page scroller. Native snap also handles touch,
+   keyboard, hash links and re-alignment when a viewport changes size. */
+:root {
+  --viewport:100vh;
+  --nav:72px;
+  --fold:calc(var(--viewport) - var(--nav));
+  --foot:clamp(64px,calc(var(--viewport) * .095),96px);
+  --gutter:clamp(14px,calc(var(--viewport) * .023),40px);
+  scroll-padding-top:var(--nav);
+  scroll-snap-type:y mandatory;
+  overscroll-behavior-y:none;
+}
+/* Only one mechanism positions the document during a trackpad transition. */
+:root.wheel-step {
+  scroll-behavior:auto;
+  scroll-snap-type:none;
+  overflow-anchor:none;
+}
+@supports (height:100dvh) {
+  :root { --viewport:100dvh }
+}
+@media (max-width:650px) {
+  :root { --nav:64px }
+}
+@media (min-aspect-ratio:1/1) and (max-width:700px), (min-aspect-ratio:3/2) and (max-height:530px) {
+  :root { --nav:53px }
+}
+#masthead.solid .bar { height:var(--nav) }
+main > section {
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  min-height:var(--fold);
+}
+/* The home illustration extends behind the transparent navigation. */
+#home {
+  height:var(--viewport);
+  min-height:360px;
+  scroll-margin-top:calc(0px - var(--nav));
+}
+@media (max-aspect-ratio:1/1) {
+  #home:not(.viewing) { min-height:540px }
+}
+main > section:not(#home,#departments) {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-block:var(--gutter);
+}
+/* Let the footer share the final snap area. */
+#join {
+  min-height:calc(var(--fold) - var(--foot));
+  scroll-margin-bottom:var(--foot);
+}
+footer .wrap { min-height:var(--foot);padding-block:0 }
+#departments { --stage:max(526px,calc(var(--fold) - 2px)) }
+#departments .halo-dock .light-field { height:var(--stage) }
+
+/* Use height to budget space for the art, ticket and app previews, without
+   giving the text a fixed height. Zoomed text can still expand the section. */
+.kicker { margin-bottom:clamp(7px,1.28dvh,18px) }
+.section-head { margin-bottom:clamp(12px,2.3dvh,40px) }
+.disclaimer { margin-top:clamp(9px,1.65dvh,22px) }
+.showcase-body { min-height:0 }
+.monitor { width:100%;max-width:max(390px,calc(135dvh - 400px));justify-self:end }
+.project-list { margin-bottom:clamp(15px,2.6dvh,36px) }
+.project-list button { padding-block:clamp(7px,1.4dvh,17px) }
+@media (min-width:781px) {
+  .section-head h2,.copy h2 { font-size:clamp(32px,min(3.4vw,5.1dvh),104px) }
+  #studio-photo img { max-height:80dvh;object-fit:cover }
+}
+@media (min-width:781px) and (max-height:760px) {
+  .copy p { font-size:clamp(15px,2.2dvh,16px);line-height:1.8 }
+  .copy h2 { margin-bottom:18px }
+  .facts { margin-top:22px }
+  .facts b { font-size:36px }
+  .project-story p { font-size:15px;line-height:1.7 }
+  .project-story h3 { margin-block:12px }
+  .project-story .project-tip { margin:10px 0 20px }
+  .join-info { gap:10px;padding-block:18px }
+  #zoom-qr { width:clamp(160px,28dvh,215px) }
+}
+@media (min-width:980px) and (max-height:800px) {
+  #group-text .team-readme h3 { margin-top:6px;font-size:clamp(24px,4dvh,32px) }
+  #group-text .team-readme p { font-size:15px;line-height:1.7;margin:.7em 0 1em }
+  #group-text .alumni-shortcut { margin-top:.9em;font-size:14px }
+  #group-text .stack span { font-size:11px }
+  #code-dock { min-height:495px }
+  #code-dock .editor-foot { padding-block:.7em }
+  #code-dock .source { line-height:1.7;padding-block:1em }
+}
+@media (min-width:715px) {
+  #flight-board { --fb-rail:clamp(46px,7dvh,116px) }
+  #flight-board .fb-sky { min-height:min(70cqw,44dvh) }
+  #flight-board .fb-columns { min-height:clamp(29px,4.7dvh,86px) }
+  #flight-board .boarding-row { min-height:clamp(34px,5.6dvh,108px) }
+  #flight-board .fb-paper #traveller { padding-block:clamp(8px,calc(5dvh - 24px),30px) }
+}
+@media (min-width:715px) and (max-height:790px) {
+  #flight-board #traveller h3 { font-size:19px;margin-block:2px }
+  #flight-board .fb-stub { padding-block:8px;gap:7px 0 }
+  #flight-board .fb-bars { height:29px }
+}
+
+/* Taller monitors get a broader canvas and larger content. A short, wide
+   display keeps a readable line length and enough space above the controls. */
+@media (min-width:1500px) {
+  .wrap { width:clamp(1240px,min(80vw,145dvh),2960px) }
+}
+@media (min-width:1680px) and (min-height:980px) {
+  :root {
+    --nav:clamp(72px,6.5dvh,132px);
+    --head:clamp(110px,9.4dvh,180px);
+    --interface:clamp(16px,min(.83vw,1.48dvh),28px);
+    --caption:calc(var(--interface) * .9);
+  }
+  .bar .brand img { width:clamp(252px,min(13vw,22dvh),438px) }
+  nav,.join-btn,.hud,.project-story .small-btn,.case-link,.halo-dock .halo-tools,
+  #departments .small-btn,.join-info :is(p,.group-number),footer .wrap { font-size:var(--interface) }
+  .actions .btn,.join-copy .btn { font-size:clamp(22px,min(1.13vw,2dvh),38px) }
+  .tagline { font-size:clamp(22px,min(1.23vw,2.12dvh),41px) }
+  h1 { font-size:min(7.5cqw,12.5cqh,260px) }
+  .eyebrow,.facts>div,.project-story :is(.edition,.edition span,.skills span),.project-list span,
+  .monitor .demo-head,.frame-index,.join-info :is(.qr-hint,small,#copy-qq) { font-size:var(--caption) }
+  .monitor { --inset:var(--interface) }
+  .monitor .demo-head { height:calc(3 * var(--interface)) }
+  .project-tech { margin:1.1em 0 2em;font-size:var(--interface) }
+  .project-actions .small-btn,#departments .small-btn { height:3.1em }
+  #departments { --measure:min(22vw,790px) }
+  #group-text .team-readme p { font-size:calc(1.16 * var(--interface)) }
+  #group-text .team-readme h3 { font-size:calc(2.2 * var(--interface)) }
+  #group-text .stack span,#group-text .team-readme small,#code-dock .editor-foot,
+  #code-dock .parameter-tips,#code-dock #copy-code { font-size:var(--caption) }
+  .halo-dock .light-field .department { font-size:calc(1.21 * var(--interface));width:min(13.45vw,20em);height:min(7dvh,126px) }
+  .halo-dock .department small b { font-size:var(--caption) }
+  .halo-dock .halo-tools button { height:2.45em;min-width:2.45em }
+  .halo-dock .halo-tools svg { width:1.2em;height:1.2em }
+  #code-dock .source-area,#code-dock .editor-tabs,#group-text .alumni-shortcut { font-size:var(--interface) }
+  #code-dock .source { font-size:calc(1.05 * var(--interface)) }
+  #code-dock .editor-bar,#code-dock .editor-tabs { height:clamp(58px,5.6dvh,112px) }
+  #flight-board .fb-pager button { width:calc(2.3 * var(--interface));height:calc(2.3 * var(--interface)) }
+  #flight-board .fb-pager svg { width:58%;height:58% }
+  #flight-board :is(.fb-pages,.fb-air small,#flight-no,.fb-stub span,.fb-status,.fb-status b) { font-size:var(--caption) }
+  #flight-board .person-label:before { font-size:var(--caption) }
+  #flight-board .fb-air b,.join-info h3 { font-size:calc(1.45 * var(--interface)) }
+  #flight-board .fb-stub { gap:var(--caption) 0 }
+  #flight-board .fb-bars { height:calc(2.5 * var(--interface)) }
+  .group-number b { font-size:1.1em }
+  footer .brand img { width:calc(10 * var(--interface)) }
+  .copy p,.section-head p,.project-story p,.join-copy p { font-size:clamp(19px,min(1.1vw,1.9dvh),36px) }
+  .kicker,.disclaimer,.filters button { font-size:clamp(14px,min(.86vw,1.55dvh),29px) }
+  .project-list button { font-size:clamp(19px,1.1vw,30px) }
+  .project-story h3,.facts b { font-size:clamp(46px,2.7vw,76px) }
+  .join-info { width:clamp(380px,min(23vw,39dvh),730px);gap:clamp(13px,1.4dvh,26px) }
+  #zoom-qr { width:clamp(215px,min(13vw,23dvh),425px) }
+  .join-copy h2 { font-size:clamp(68px,4vw,116px) }
+  #flight-board .boarding-row { font-size:clamp(16px,min(1.02vw,1.8dvh),36px) }
+  #flight-board .fb-columns,#flight-board #traveller :is(small,span) { font-size:clamp(14px,min(.86vw,1.5dvh),28px) }
+  #flight-board .fb-caption h3,#flight-board #traveller h3 { font-size:clamp(22px,min(1.28vw,2.3dvh),46px) }
+}
+
+/* Portrait and small touch screens */
+@media (max-width:780px) {
+  :root { --foot:80px;--gutter:clamp(10px,1.7dvh,20px) }
+  .section-head,#projects .section-head { margin-bottom:1.65dvh }
+  .copy h2 { margin-bottom:1.75dvh;font-size:clamp(25px,7vw,38px) }
+  .copy p { font-size:clamp(14px,1.8dvh,17px);line-height:1.68 }
+  .copy p+p { margin-top:1.2dvh }
+  .facts { margin:2.2dvh 0 0 }
+  .facts b { font-size:clamp(26px,3.9dvh,42px);margin-bottom:5px }
+  .studio-lab { margin-top:2.5dvh }
+  #studio-photo img { max-height:29dvh;object-fit:cover;object-position:50% 44% }
+  .project-list { margin-bottom:1.8dvh }
+  .project-list button { padding-block:clamp(6px,.97dvh,10px) }
+  .showcase-body { gap:1.9dvh }
+  .monitor { max-width:56dvh;align-self:center }
+  .project-story h3 { margin:6px 0 }
+  .project-story .project-tip { margin:8px 0 12px }
+  .project-story p { line-height:1.6 }
+  .disclaimer { line-height:1.55 }
+  #join .wrap { gap:clamp(40px,calc(73dvh - 442px),205px) }
+  .join-copy h2 { font-size:clamp(28px,4dvh,40px) }
+  .join-copy p { margin:1.1dvh 0 1.65dvh;font-size:15px }
+  .join-copy .btn { height:43px }
+  #join .horizon { inset:46% 0 auto;transform:translateY(-50%);height:42%;object-position:50% 52% }
+  .join-info { padding-block:14px;gap:6px;margin:0 auto }
+  .join-info p { line-height:1.4;font-size:14px }
+  #zoom-qr { margin:0;width:clamp(142px,19dvh,205px);padding:6px }
+  footer .wrap { gap:5px;align-content:center }
+}
+@media (max-width:714px) {
+  main > section#alumni { padding-block:9px }
+  #alumni .kicker { margin-bottom:6px }
+  #alumni .disclaimer { margin-top:7px }
+  #alumni .section-head { margin-bottom:9px;align-items:flex-end;gap:6px;flex-wrap:nowrap }
+  #alumni .section-head p { font-size:12px;line-height:1.55;max-width:12em;text-wrap:balance }
+  #flight-board .fb-air { height:clamp(36px,4.9dvh,52px) }
+  #flight-board .fb-sky { aspect-ratio:auto;height:clamp(176px,calc(51dvh - 237px),min(70cqw,32dvh)) }
+  #flight-board .fb-paper #traveller { padding-block:6px }
+  #flight-board #traveller small { position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden }
+  #flight-board #traveller h3 { line-height:1.25;margin:2px 0 0 }
+  #flight-board .fb-stub { padding-block:3px }
+  #flight-board .fb-bars { height:17px }
+  #flight-board .fb-caption { min-height:clamp(44px,5.65dvh,56px) }
+  #flight-board .fb-columns { min-height:clamp(25px,3.4dvh,36px) }
+  #flight-board #alumni-list { min-height:clamp(238px,29.54dvh,308px) }
+  #flight-board .boarding-row { min-height:34px }
+}
+
+@media (max-width:714px) {
+  .join-info { grid-template-columns:auto 1fr;gap:6px 12px;padding:14px 10px }
+  .join-info :is(h3,small) { grid-column:1/-1 }
+  .join-info h3 { font-size:clamp(17px,4.8vw,21px) }
+  .join-info p { text-align:left;font-size:13px;align-self:end }
+  #zoom-qr { grid-area:2/1/4;width:clamp(128px,37vw,174px) }
+  .join-info .qr-hint { grid-area:4/1 }
+  .join-info .group-number { grid-area:3/2/5;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;font-size:12px }
+  .join-info .group-number b { display:block;margin-top:3px }
+  .join-info small { margin-top:3px;font-size:12px }
+}
+@media (max-width:780px) and (max-height:780px) {
+  .project-story .project-tech { margin:8px 0 12px }
+  .project-story h3 { font-size:23px }
+  .project-story p { font-size:14px }
+  .monitor { max-width:max(248px,calc(106dvh - 484px)) }
+  .project-list { margin-bottom:10px }
+  .showcase-body { gap:10px }
+  .join-copy h2 br { display:none }
+  #join .wrap { gap:clamp(48px,calc(60dvh - 340px),125px) }
+  #join .horizon { top:39%;height:35% }
+  .facts { margin-top:12px }
+  .studio-lab { margin-top:14px }
+}
+
+@media (min-width:715px) and (max-width:780px) {
+  #join .wrap { gap:clamp(40px,calc(83dvh - 676px),230px) }
+  #join .horizon { top:41%;height:43% }
+}
+@media (min-width:715px) and (max-height:670px) {
+  #flight-board .fb-caption { min-height:44px }
+  #flight-board .fb-air { height:44px }
+  main > section#alumni { padding-block:7px }
+  #alumni .section-head { margin-bottom:10px }
+}
+@media (max-width:714px) and (max-height:803px) {
+  #flight-board .fb-stub { display:none }
+  #flight-board .fb-sky { height:clamp(162px,calc(50dvh - 210px),181px) }
+}
+@media (max-width:714px) and (max-height:785px) {
+  #alumni .kicker { display:none }
+  #alumni .section-head { margin-bottom:6px }
+  #alumni .disclaimer { line-height:1.4 }
+  #flight-board .fb-paper #traveller { padding-block:4px }
+}
+@media (max-width:714px) and (max-height:735px) {
+  /* Share a header line with the disclaimer. Keep the role on the stub,
+     and leave the other details in the seven full-size roster rows. */
+  main > section#alumni {
+    display:grid;grid-template-columns:auto 1fr;
+    align-items:center;align-content:center;gap:6px 14px;padding-block:6px;
+  }
+  #alumni .section-head,#alumni .disclaimer { margin:0 }
+  #alumni .section-head h2 { font-size:24px }
+  #alumni .section-head p { display:none }
+  #alumni .disclaimer { grid-row:1;grid-column:2;line-height:1.32 }
+  #flight-board { grid-column:1/-1;min-width:0 }
+  #flight-board .fb-sky { height:clamp(148px,calc(100dvh - 519px),194px) }
+  #flight-board .fb-paper #traveller { display:flex;align-items:center;justify-content:space-between;gap:4px }
+  #flight-board #traveller h3 { font-size:15px;margin:0 }
+  #flight-board #traveller .employer { display:contents }
+  #flight-board #traveller :not(.employer)>span { display:none }
+  #flight-board .fb-caption { min-height:42px }
+}
+@media (max-width:780px) and (max-height:710px) {
+  #studio-photo img { max-height:26dvh }
+  .project-story .edition { font-size:12px }
+  .project-story h3 { margin:3px 0 }
+  .project-story .project-tech { margin:6px 0 9px }
+  .project-story p { min-height:0;line-height:1.48 }
+  .project-story .skills span { padding-block:2px }
+  #projects .disclaimer { line-height:1.4;margin-top:6px }
+  main > section#projects { padding-block:6px }
+}

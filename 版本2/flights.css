@@ -1,0 +1,214 @@
+#flight-board {
+  --fb-edge:rgba(151,198,255,.19);
+  --fb-dim:#99acc6;
+  --fb-accent:#80d2ff;
+  --fb-mono:var(--mono,ui-monospace,Menlo,monospace);
+  --fb-rail:64px;
+  color:#f4f8ff;
+  font-variant-numeric:tabular-nums;
+  text-align:start;
+  line-height:1.45;
+}
+#flight-board * { box-sizing:border-box }
+#flight-board h3 { margin:0; letter-spacing:normal; line-height:1.4 }
+#flight-board .fb-ticket {
+  display:grid; grid-template-columns:minmax(0,45fr) minmax(0,55fr);
+  background:linear-gradient(145deg,#0e1c31,#081322 76%);
+  border:1px solid var(--fb-edge); border-radius:21px; overflow:hidden;
+  scroll-margin-top:20px; isolation:isolate;
+}
+#flight-board :is(.fb-cover,.fb-roster) {
+  position:relative; display:flex; flex-direction:column; min-width:0;
+  container-type:inline-size; overflow:hidden;
+}
+#flight-board .fb-cover { border-right:1px solid var(--fb-edge) }
+#flight-board .fb-air {
+  display:flex;align-items:center;gap:14px;padding:0 5%;border-bottom:1px solid var(--fb-edge);
+  height:var(--fb-rail);background:linear-gradient(105deg,#112744,#0b172b);position:relative;
+}
+#flight-board .fb-air div{display:flex;align-items:baseline;gap:9px}
+#flight-board .fb-air b{font-size:clamp(17px,3.8cqw,24px);letter-spacing:.06em}
+#flight-board .fb-air small,#flight-no{font:600 clamp(11px,2.3cqw,14px) var(--fb-mono);color:#9bc5e7;letter-spacing:.09em}
+#flight-board .fb-air i{height:1px;width:20%;background:repeating-linear-gradient(90deg,#7ccaffad 0 4px,transparent 4px 8px);position:relative}
+#flight-board .fb-air svg{position:absolute;top:50%;left:50%;translate:-50% -50%;fill:#d6f4ff;width:26px;filter:drop-shadow(0 0 7px #4ab0fc)}
+#flight-board #flight-no{margin-left:auto;color:#9ab4d1;font-weight:400}
+#flight-board .fb-sky{
+ position:relative;min-height:70cqw;flex:1;isolation:isolate;overflow:hidden;user-select:none;-webkit-user-select:none;
+ background:radial-gradient(ellipse at 55% 60%,#0b2a4b,#041025 76%,#050e1f)
+}
+#flight-board .fb-flight{position:absolute;inset:0;width:100%;height:100%;display:block}
+#flight-board .fb-regions{fill:transparent;stroke:#5798d2;stroke-width:.8}
+#flight-board .fb-region-active{stroke:#ffcf87;stroke-width:1.45;fill:#ffc16538}
+#flight-board .fb-link{fill:none;stroke:#79d9ff;stroke-width:1.25;opacity:.47;stroke-dasharray:2.5 6}
+#flight-board .fb-stop{fill:#a1deff;stroke:#0c5989;stroke-width:1.25}
+#flight-board .fb-pulse{transform-box:fill-box;transform-origin:center;animation:fb-wave 2.1s ease-out infinite}
+@keyframes fb-wave{from{opacity:1;transform:scale(.68)}to{opacity:0;transform:scale(2.5)}}
+#flight-board .fb-plane{filter:drop-shadow(0 0 5px #57cbff);transition:opacity .25s}
+#flight-board .fb-trail{filter:drop-shadow(0 0 5px #2dd9ff)}
+#flight-board .fb-city-label{text-anchor:middle;dominant-baseline:central;font-size:20px;font-weight:650;letter-spacing:.055em}
+#flight-board [data-state=docked] .fb-plane{opacity:0}
+#flight-board [data-state=docked] .fb-pulse{animation-duration:1.65s}
+#flight-board .fb-navigation{position:absolute;left:6%;bottom:5.5%;width:29%;min-width:100px;color:#c5def7}
+#flight-board .fb-status{display:flex;align-items:center;gap:8px;font-size:clamp(11px,2.3cqw,14px);white-space:nowrap}
+#flight-board .fb-status i{width:6px;height:6px;border-radius:50%;background:#83e4ff;box-shadow:0 0 12px #30bfff}
+#flight-board [data-state=docked] .fb-status i{background:#ffd892;box-shadow:0 0 12px #ffb345}
+#flight-board .fb-status b{margin-left:auto;font:500 12px var(--fb-mono);color:#abd5ff}
+#flight-board .fb-scrub{display:flex;align-items:center;height:29px;width:100%;cursor:grab;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+#flight-board .fb-scrub:active{cursor:grabbing}
+#flight-board .fb-scrub div{width:100%;height:3px;background:#43618782;position:relative}
+#flight-board .fb-scrub i{display:block;background:linear-gradient(90deg,#3293ff,#97ebff);position:relative;height:100%;width:var(--percent,0%)}
+#flight-board .fb-scrub i:after{content:"";position:absolute;right:0;top:50%;translate:50% -50%;width:8px;height:8px;box-shadow:0 0 10px #32caff;border:1px solid #c6f3ff;background:#0d5087;border-radius:50%}
+@container (max-width:470px){
+ #flight-board .fb-air{gap:9px}
+ #flight-board .fb-air div{gap:5px}
+ #flight-board .fb-air i{width:15%}
+ #flight-board .fb-air svg{width:20px}
+ #flight-board .fb-navigation{bottom:1.5%;left:5%}
+ #flight-board .fb-status{gap:6px}
+ #flight-board .fb-city-label{font-size:23px}
+ #flight-board .fb-status b{font-size:11px}
+}
+@container (max-width:340px){
+ #flight-board .fb-air{gap:6px;padding-inline:4%}
+ #flight-board .fb-air small,#flight-board #flight-no{font-size:10px;letter-spacing:.02em}
+ #flight-board .fb-status i{display:none}
+ #flight-board .fb-navigation{bottom:.5%;min-width:85px}
+}
+
+/* The perforated stub is decorative and contains no private student data. */
+#flight-board .fb-paper {
+  grid-column:1/-1; container-type:inline-size;
+  color:#061529; background:linear-gradient(113deg,#f1f9ff 1%,#e4f2ff 55%,#cee4fa 99%);
+}
+#flight-board #traveller {
+  display:grid; grid-template-columns:1fr 1.15fr .84fr; gap:6px;
+  padding:clamp(20px,4.4cqw,26px) 6% 21px;
+}
+#flight-board #traveller > div { min-width:0 }
+#flight-board #traveller > div:last-child { text-align:right }
+#flight-board #traveller small { display:block; color:#49637e; font-size:13px; font-weight:500; letter-spacing:.03em }
+#flight-board #traveller h3 { font-size:clamp(17px,4.2cqw,23px); margin:7px 0 4px; font-weight:700 }
+#flight-board #traveller span { font-size:clamp(12px,2.9cqw,14px); color:#304d6e }
+#flight-board .fb-stub {
+  position:relative; display:flex; align-items:center; gap:18px;
+  padding:16px 6% 18px; background:rgba(148,184,218,.13); color:#35536f;
+  font:600 11px/1.25 var(--fb-mono); letter-spacing:.12em;
+}
+#flight-board .fb-stub::before,#flight-board .fb-stub::after {
+  content:''; position:absolute; top:-10px; width:20px; height:20px; border-radius:50%; background:#050a15;
+}
+#flight-board .fb-stub::before { left:-10px }
+#flight-board .fb-stub::after { right:-10px }
+#flight-board .fb-stub span:first-of-type::before {
+  position:absolute; content:''; inset:0 14px auto;
+  background:repeating-linear-gradient(90deg,#7a9cbb 0 5px, transparent 5px 10px);
+  height:1px;
+}
+#flight-board .fb-stub span { font:500 12px/1.5 sans-serif; letter-spacing:.04em }
+#flight-board .fb-stub span:last-child { margin-left:auto }
+#flight-board .fb-bars {
+  width:39%; height:28px;
+  background:repeating-linear-gradient(90deg,#142a48 0 1px,transparent 1px 3px,#142a48 3px 5px,transparent 5px 6px,#142a48 6px 10px,transparent 10px 14px,#142a48 14px 15px,transparent 15px 16px,#142a48 16px 18px,transparent 18px 21px,#142a48 21px 22px,transparent 22px 24px,#142a48 24px 27px,transparent 27px 29px,#142a48 29px 30px,transparent 30px 31px);
+}
+#flight-board .fb-caption {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 4.5%; min-height:var(--fb-rail); border-bottom:1px solid var(--fb-edge);
+}
+#flight-board .fb-caption h3 { font-weight:600; font-size:clamp(18px,3.3cqw,22px); color:#f4f8ff }
+#flight-board .fb-pager { display:flex; align-items:center; gap:15px }
+#flight-board .fb-pager button {
+  display:grid; place-items:center; width:36px; height:36px;
+  background:#71aaff12; color:#d8edff; border:1px solid #97ccff50; border-radius:50%;
+}
+#flight-board .fb-pager svg {
+  width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+#flight-board .fb-pager button:hover:enabled { background:#2884ee33; border-color:#78ceffb3; color:white }
+#flight-board .fb-pager button:active:enabled { background:#2884ee5c }
+#flight-board .fb-pager button:disabled { background:transparent; color:#5b7391; border-color:#91add326; cursor:default }
+#flight-board .fb-pages { color:#8ea7c7; font:500 13px/1 var(--fb-mono); letter-spacing:.055em; white-space:nowrap }
+#flight-board .fb-pages b { font-weight:600; color:#e6f3ff }
+#flight-board #alumni-list { display:grid; grid-auto-rows:1fr; flex:1 }
+#flight-board .fb-grid {
+  width:100%; display:grid; grid-template-columns:22% 27% 13% 21% 17%; text-align:left;
+  padding:0 4.5%; align-items:center; color:#becee3;
+}
+#flight-board .fb-grid > :last-child { text-align:right }
+#flight-board .fb-columns { font-size:13px; min-height:43px; color:var(--fb-dim) }
+#flight-board .boarding-row {
+  position:relative; min-height:clamp(44px,6.9cqw,48px); background:transparent; border:0;
+  border-top:1px solid rgba(160,196,241,.105); cursor:pointer;
+  font:inherit; font-size:clamp(14px,2.55cqw,16px); letter-spacing:normal; border-radius:0;
+  transition:background-color .2s ease,color .2s ease;
+}
+#flight-board .boarding-row strong { display:flex; align-items:center; gap:12px; color:#f5f9ff; font-weight:560 }
+/* One detachable receipt for the selected member and the route above. */
+@media(min-width:715px){
+  #flight-board .fb-paper { display:grid; grid-template-columns:minmax(0,1fr) 28% }
+  #flight-board #traveller { grid-template-columns:1fr 1.17fr .74fr; padding:21px 5.2% }
+  #flight-board #traveller > div:last-child { text-align:left }
+  #flight-board #traveller h3 { font-size:clamp(19px,2.1cqw,24px); margin:5px 0 2px }
+  #flight-board .fb-stub {
+    display:grid; grid-template-columns:1fr 1fr; gap:11px 0;
+    align-content:center; padding:12px 12%; background:rgba(125,164,208,.15);
+  }
+  #flight-board .fb-stub::before { left:-10px }
+  #flight-board .fb-stub::after { left:-10px; right:auto; top:auto; bottom:-10px }
+  #flight-board .fb-stub span:first-of-type::before {
+    inset:14px auto 14px 0; width:1px; height:auto;
+    background:repeating-linear-gradient(#7a9cbb 0 5px,transparent 5px 10px);
+  }
+  #flight-board .fb-bars { grid-column:1/-1; width:100%; height:clamp(30px,3.5cqw,41px) }
+}
+#flight-board .person-label::before {
+  content:attr(data-index); color:#7188a9; font:400 12px/1 var(--fb-mono); letter-spacing:.025em;
+}
+#flight-board .boarding-row:hover { background-color:#79adff0d }
+#flight-board .boarding-row:focus-visible { z-index:1; outline:2px solid var(--fb-accent); outline-offset:-3px }
+#flight-board .boarding-row[aria-pressed=true] {
+  color:#d7efff; background:linear-gradient(90deg,#246edd49,#1975ee17);
+  box-shadow:inset 3px 0 #5ac2ff;
+}
+#flight-board .boarding-row[aria-pressed=true] :is(strong,.record-city),#flight-board .boarding-row[aria-pressed=true] .person-label::before { color:var(--fb-accent) }
+@media(max-width:714px){
+  #flight-board .fb-ticket { grid-template-columns:minmax(0,1fr) }
+  #flight-board .fb-air{height:54px}
+  #flight-board .fb-cover { border-right:none; border-bottom:1px solid var(--fb-edge) }
+  #flight-board .fb-sky { min-height:0;flex:none;width:100%;aspect-ratio:64/45 }
+  #flight-board .fb-paper { grid-row:2 }
+  #flight-board .fb-stub::after { background:#0d1a2e }
+}
+@container (max-width:470px){
+  #flight-board .fb-stub { gap:12px; padding-block:14px; font-size:10px }
+  #flight-board .fb-paper #traveller { padding:18px 5%; grid-template-columns:1.05fr 1.15fr .79fr }
+  #flight-board #traveller h3 { margin:5px 0 2px }
+
+  #flight-board .fb-grid { padding-inline:3%; grid-template-columns:17% 30% 13% 21% 19% }
+  #flight-board .record-group { word-spacing:-1px }
+  #flight-board .person-label::before { display:none }
+  #flight-board .fb-caption { min-height:62px }
+  #flight-board .fb-pager { gap:10px }
+  #flight-board .fb-pages { font-size:12px; letter-spacing:0 }
+  #flight-board .fb-columns { min-height:42px }
+  #flight-board .boarding-row { min-height:44px; font-size:clamp(12px,4cqw,14px) }
+  #flight-board .fb-columns { font-size:clamp(12px,3.7cqw,13px) }
+}
+
+@container (max-width:339px){
+  #flight-board .fb-pager { gap:7px }
+  #flight-board .fb-grid { padding-inline:2.5%; grid-template-columns:16% 31% 12% 21% 20% }
+  #flight-board .record-group { word-spacing:-2px }
+
+  #flight-board .fb-stub span:first-of-type { font-size:0; }
+  #flight-board .fb-bars { width:50%; height:22px }
+
+  #flight-board .fb-paper #traveller { padding-inline:4% }
+  #flight-board #traveller h3 { font-size:16px }
+  #flight-board #traveller small { font-size:12px }
+}
+@media(prefers-reduced-motion:reduce){
+  #flight-board .boarding-row { transition:none }
+  #flight-board .fb-pulse { animation:none }
+  #flight-board .fb-plane { transition:none }
+}

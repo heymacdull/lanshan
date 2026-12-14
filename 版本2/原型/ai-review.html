@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 智审 · 新生分享会通知</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{--lilac:#6650dc;--muted:#78768e;--rule:#e9e8f1;background:#f3f3f9;color:#212333;font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}
+header,.brand,.links,.saved,.share,.tools,button,.crumbs,footer,.status,.filters,.fix,.action,.side-head,.actions{display:flex;align-items:center}
+header{height:70px;background:#fff;border-bottom:1px solid #e8e8ef;padding:0 26px;gap:25px}
+.brand{font-size:23px;color:#1c1b34;font-weight:720;letter-spacing:.01em;gap:9px}
+.brand .logo{width:37px;height:41px}
+.links{margin:0 auto 0 26px;height:100%;gap:42px;font-size:16px;color:#636479}
+.links span{height:100%;display:flex;align-items:center;position:relative}
+.links .on{font-weight:600;color:var(--lilac)}
+.links .on:after,.filters .on:after{content:"";height:3px;position:absolute;bottom:0;left:0;right:0;border-radius:3px;background:var(--lilac)}
+.avatar{background:#ece8ff;color:#6241b8;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;font-size:16px;font-weight:620}
+header>i{color:#67647e}
+i{display:inline-flex;vertical-align:middle;flex:none}
+i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+main{display:grid;grid-template-columns:1fr 385px;gap:18px;max-width:1380px;margin:auto;padding:21px;min-height:calc(100svh - 70px)}
+main>section,.side{border-radius:15px;background:white;border:1px solid #e7e7f0;box-shadow:0 3px 8px #39357004;overflow:hidden}
+section{display:flex;flex-direction:column}
+.crumbs{height:64px;border-bottom:1px solid var(--rule);gap:11px;padding:0 23px;font-size:16px;color:#313143;font-weight:560}
+.crumbs i:first-child{color:var(--lilac)}
+.crumbs>i:nth-child(2) svg,.tools i[data-i=down] svg{width:15px;height:15px;color:#77778c}
+.saved{font-weight:400;margin-left:auto;gap:6px;font-size:13px;color:#89899d}
+.saved i svg{width:19px}
+button{font:inherit;letter-spacing:.015em;padding:7px 14px;border:none;background:#f2f1f9;border-radius:8px;color:inherit;gap:7px;justify-content:center;font-size:14px}
+button i svg{width:17px;height:17px}
+.share{border:1px solid #e5e4ee;background:white;padding:6px 12px;margin-left:9px}
+.tools{height:46px;background:#fdfdff;border-bottom:1px solid var(--rule);gap:15px;padding:0 24px;font-size:14px;line-height:1;color:#434259}
+.tools i svg{width:18px;height:18px}
+.tools em{height:16px;width:1px;background:#dfdfeb}
+.tools b{font:700 19px Arial}
+.tools [data-i=redo]{opacity:.36}
+.tools [data-i=list]{margin-left:2px}
+.tools .choice{display:flex;align-items:center;gap:13px}
+.tools .colour{font:600 17px Arial;border-bottom:3px solid #6b4ee4;padding:0 3px 1px}
+.tools .end{margin-left:auto}
+article{padding:28px 45px 14px;color:#303142;font-size:18px;line-height:1.8;letter-spacing:.019em}
+article h1{font-size:30px;line-height:1.4;color:#191c2f;margin-bottom:23px;letter-spacing:.02em}
+article p{margin:0 0 12px}
+article p.b{margin-bottom:5px}
+article strong{font-weight:630}
+article mark{color:inherit;border-bottom:2px solid #ec5469;padding:2px 0;background:#fff0f2}
+article mark.active{color:#cf3146;background:#ffe3ea}
+article .sign{text-align:right;font-size:16px;margin-top:14px}
+footer{margin-top:auto;height:45px;border-top:1px solid var(--rule);padding:0 24px;color:var(--muted);font-size:13px;gap:15px}
+footer span:not(:first-child){margin-left:auto}
+footer i svg{width:16px}
+.side{display:flex;flex-direction:column}
+.side-head{padding:21px 21px 12px;gap:9px}
+.side-head h2{font-size:21px;font-weight:680}
+.side-head i{color:var(--lilac)}
+.side-head i svg{width:24px;height:24px;fill:currentColor;stroke:none}
+.side-head small{color:#459381;margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px}
+.side-head small:before{content:"";width:7px;height:7px;background:#33c49a;border-radius:50%}
+.status{position:relative;isolation:isolate;background:linear-gradient(112deg,#f1efff,#e4e1ff);margin:5px 19px 4px;padding:15px 17px;border-radius:12px;gap:10px;overflow:hidden}
+.status .mesh{position:absolute;inset:auto 0 0 auto;width:46%;height:100%;z-index:-1}
+.status div{font-size:16px;color:#403965;font-weight:520}
+.status b{font:700 27px Arial;color:var(--lilac);vertical-align:-2px;margin:0 3px}
+.status p{font-size:13px;color:#7870a2;font-weight:400;margin-top:3px}
+.filters{height:50px;margin:3px 20px 15px;border-bottom:1px solid var(--rule);gap:26px;color:var(--muted);font-size:14px}
+.filters span{display:flex;align-items:center;position:relative;height:100%;gap:6px}
+.filters span.on{color:var(--lilac);font-weight:580}
+.filters b{border-radius:4px;background:#f0edff;padding:0 5px;font-family:Arial;font-size:13px}
+.issue{padding:16px 18px 15px;margin:0 19px 13px;border:1px solid var(--rule);border-radius:11px}
+.issue.current{background:#faf9ff;border-color:#9984f7;box-shadow:0 2px 9px #7262c20e}
+.fix{gap:12px;font-size:20px;font-weight:630}
+.fix .wrong{color:#e34d62}
+.fix .correct{color:#168960}
+.fix i{color:#7c7c96}
+.fix small{font-size:12px;padding:2px 8px;border-radius:5px;background:#ffedf0;color:#c7455a;font-weight:480;margin-left:auto}
+.issue p{font-size:14px;margin-top:9px;color:#68697e}
+.action{margin-top:15px;gap:5px;justify-content:flex-end}
+.action button{font-size:14px;color:#73738b;background:transparent;padding:6px 13px}
+.action .take{background:#f1efff;color:var(--lilac);font-weight:550}
+.current .take{background:#6c51de;color:white}
+.actions{margin:auto 19px 20px;gap:10px}
+.actions button{font-size:15px;padding:11px 15px;font-weight:560}
+.actions .go{flex:1;color:white;background:#674dda;box-shadow:0 3px 6px #6442ca1f}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg class="logo" viewBox="0 0 42 44">
+<defs><linearGradient id="a" x2=".95" y2="1"><stop stop-color="#a996ff"/><stop offset="1" stop-color="#5031d5"/></linearGradient></defs>
+<path d="M2 33 16 5Q20-2 24 5l14 28q1.5 3-2 3H9l6-10h10l-5-10-10 20H4q-4 0-2-3" fill="url(#a)"/>
+<path d="M10 35 26 20l9 2-14 14z" fill="#4f32c7"/>
+<path d="M34 0q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" fill="#9270ff"/></svg>
+AI 智审</div>
+<div class="links"><span class="on">文本校对</span><span>我的文档</span><span>自定义词库</span></div>
+<i data-i="help"></i><i data-i="settings"></i><span class="avatar">林</span>
+</header>
+<main>
+<section>
+<div class="crumbs"><i data-i="doc"></i>新生分享会通知.docx<i data-i="down"></i>
+<span class="saved"><i data-i="cloud"></i>已自动保存</span><button class="share"><i data-i="out"></i>导出</button></div>
+<div class="tools"><i data-i="undo"></i><i data-i="redo"></i><em></em><span class="choice">正文<i data-i="down"></i></span><span class="choice">16<i data-i="down"></i></span><em></em><b>B</b><i data-i="italic"></i><i data-i="underline"></i><span class="colour">A</span><em></em><i data-i="align"></i><i data-i="list"></i><i data-i="link"></i><i data-i="expand" class="end"></i></div>
+<article>
+<h1>新生分享会通知</h1>
+<p class="b">各位同学：</p>
+<p>蓝山工作室新生分享会将于周五<mark class="active">举形</mark>。我们会现场演示「We 重邮」的课表功能，和大家聊聊从一个想法到产品上线的过程。</p>
+<p><strong>活动时间</strong>　9 月 18 日（周五）19:00—20:30<br>
+<strong>活动地点</strong>　第二教学楼 203 教室</p>
+<p>请携带校园卡，<mark>提钱</mark>十分钟入场。有想法的同学可以带上自己的作品，在自由交流环节和我们一起讨论。</p>
+<div class="sign">蓝山工作室<br>2026 年 9 月 14 日</div>
+</article>
+<footer><small>简体中文</small><small id="count"></small><span></span><i data-i="minus"></i>100%<i data-i="plus"></i></footer>
+</section>
+<div class="side">
+<div class="side-head"><i data-i="sparkle"></i><h2>智能校对</h2><small>校对完成</small></div>
+<div class="status"><div>发现 <b>2</b> 处笔误<p>已检查全文，建议逐项确认</p></div><svg class="mesh" viewBox="0 0 150 92" preserveAspectRatio="none"></svg></div>
+<div class="filters"><span class="on">全部 <b>2</b></span><span>已处理 0</span><span>已忽略 0</span></div>
+<div class="issue current"><div class="fix"><span class="wrong">举形</span><i data-i="arrow"></i><span class="correct">举行</span><small>错别字</small></div>
+<p>表示开展活动时，应写作“举行”。</p>
+<div class="action"><button>忽略</button><button class="take"><i data-i="check"></i>采纳</button></div></div>
+<div class="issue"><div class="fix"><span class="wrong">提钱</span><i data-i="arrow"></i><span class="correct">提前</span><small>错别字</small></div>
+<p>此处指在约定时间之前，建议改为“提前”。</p>
+<div class="action"><button>忽略</button><button class="take"><i data-i="check"></i>采纳</button></div></div>
+<div class="actions"><button><i data-i="refresh"></i>重新检查</button><button class="go"><i data-i="check"></i>全部采纳</button></div>
+</div>
+</main>
+<script>
+const paths={
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 5 2q-2 1-2 3M12 17h.01',
+  settings:'M9.5 3 10 2h4l1 2 2 1 2-.4 2 4-1.5 2v2l1.5 2-2 4-2-.4-2 1-1 2h-4l-1-2-2-1-2 .4-2-4 1.5-2v-2L3 8.6l2-4 2 .4 2-1zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+  cloud:'M5 18A5 5 0 0 1 5 8a7 7 0 0 1 13-.6A5.3 5.3 0 0 1 18 18H5m4-6 2 2 4-4',
+  doc:'M5 2h9l5 5v15H5zM14 2v5h5M8 12h8m-8 4h5',
+  down:'M6 9l6 6 6-6',out:'M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6',undo:'M3 9h11q8 0 6 10M8 4 3 9l5 5',redo:'M21 9H10q-8 0-6 10m12-15 5 5-5 5',
+  italic:'M12 4h8M4 20h8M16 4 8 20',underline:'M6 3v9a6 6 0 0 0 12 0V3M4 21h16',align:'M3 5h18M3 10h11M3 15h18M3 20h11',list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+  link:'M9 15l6-6m-4-2 3-3a4 4 0 0 1 6 6l-3 3m-4 4-3 3a4 4 0 0 1-6-6l3-3',expand:'M3 9V3h6M15 3h6v6M3 15v6h6M21 15v6h-6',arrow:'M3 12h18m-6-6 6 6-6 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',check:'M4 12l5 5L20 6',
+  refresh:'M20 11A8 8 0 0 0 6 6L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6',
+  sparkle:'M11 1q1 9 10 11-9 1-10 11Q9 13 1 12q8-2 10-11M20 0q0 4 4 4-4 1-4 5-1-4-5-5 4 0 5-4'
+};
+for(const i of document.querySelectorAll('[data-i]'))i.innerHTML='<svg viewBox="0 0 24 24"><path d="'+paths[i.dataset.i]+'"/></svg>';
+document.getElementById('count').textContent=document.querySelector('article').textContent.replace(/\s/g,'').length+' 字';
+const mesh=document.querySelector('.mesh');
+for(let i=0;i<26;i++){
+  mesh.insertAdjacentHTML('beforeend','<path d="M-12 '+(85+i*1.3)+'C44 '+(116-i*3)+',64 '+(2-i)+',98 '+(41+i*1.6)+'S141 '+(83-i*1.7)+',165 '+(15+i)+'" fill="none" stroke="#8562ec" stroke-opacity=".39" stroke-width=".95"/>');
+}
+</script>
+</body>
+</html>

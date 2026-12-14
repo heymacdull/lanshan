@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#afe7ff">
+  <meta name="description" content="重庆邮电大学蓝山工作室，由学生共同建设的互联网技术团队。认识部门，探索 We 重邮等校园项目，找到你的方向。">
+  <title>蓝山工作室 · LanShan Studio</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(localStorage.getItem('lanshan:mode')==='night')document.documentElement.dataset.mode='night'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#about">跳到工作室介绍</a>
+  <header id="masthead">
+    <div class="bar">
+      <a class="brand" href="#home"><img src="assets/mark.svg" width="48" height="36" alt="">蓝山工作室</a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#about">关于蓝山</a>
+        <a href="#departments">部门介绍</a>
+        <a href="#projects">项目图鉴</a>
+        <a href="#alumni">毕业去向</a>
+      </nav>
+      <div class="tools">
+        <button id="mode" aria-label="切换夜景"><span data-icon="sun"></span><span data-icon="moon"></span></button>
+        <a href="#join" class="btn join-btn"><span data-icon="flag"></span>加入我们</a>
+        <button class="menu" aria-label="打开导航" aria-expanded="false" aria-controls="navigation"><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-label="首页">
+      <div id="landscape">
+        <img class="valley light" alt="从山上眺望重庆两江交汇处的朝天门码头、来福士和东水门大桥" src="assets/river-day.webp" fetchpriority="high">
+        <img class="valley dark" alt="" src="assets/river-night.webp">
+        <button class="sight towers" aria-label="重庆来福士"><span>重庆来福士</span></button>
+        <button class="sight harbour" aria-label="朝天门码头"><span>朝天门码头</span></button>
+        <button class="sight bridge" aria-label="东水门长江大桥"><span>东水门长江大桥</span></button>
+        <button class="talk" aria-label="和登山者聊聊" aria-expanded="false" aria-controls="dialogue">
+          <span class="speech"><i></i><i></i><i></i></span>
+        </button>
+        <button class="cat" aria-label="摸摸白猫"></button>
+      </div>
+      <canvas id="air" aria-hidden="true"></canvas>
+      <div class="intro">
+        <div class="hello"><span class="hearts" aria-hidden="true"><i data-icon="heart"></i><i data-icon="heart"></i><i data-icon="heart"></i></span><span data-pixel="LANSHAN STUDIO">LANSHAN STUDIO</span></div>
+        <h1 aria-label="登峰造极，不止蓝山"><span id="title">登峰造极<br>不止<span>蓝山</span></span><i class="shine big" data-icon="star"></i><i class="shine small" data-icon="star"></i></h1>
+        <p class="tagline">我们是重庆邮电大学蓝山工作室，<br>一个潜心技术，深耕开发，结伴成长的学生团队。</p>
+        <div class="actions">
+          <a class="btn primary" href="#about"><span data-icon="play"></span>开始探索</a>
+          <a class="btn" href="#projects"><span data-icon="book"></span>项目图鉴</a>
+        </div>
+      </div>
+        <aside id="dialogue" hidden>
+          <button aria-label="结束对话" class="close" data-icon="close"></button>
+          <strong>蓝山向导</strong>
+          <p aria-live="polite"></p>
+          <a href="#departments">认识团队</a><button id="nextLine">再聊一句</button>
+        </aside>
+      <div class="hud">
+        <button id="sound" aria-pressed="false" aria-label="播放背景音乐">
+          <span data-icon="note"></span><b data-pixel="BGM OFF">BGM OFF</b><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <a href="#about" class="scroll" aria-label="向下滚动"><span data-pixel="SCROLL">SCROLL</span><i></i></a>
+        <div class="place"><span data-icon="pin"></span>重庆 · 南山<span class="divider"></span><time></time></div>
+      </div>
+    </section>
+    <section id="about" class="wrap">
+      <div class="story reveal">
+        <div class="story-copy">
+          <div class="kicker"><span data-icon="star"></span><span data-pixel="ABOUT US">ABOUT US</span></div>
+          <h2>你好，这里是蓝山</h2>
+          <p>早上第一节课在哪栋楼？晚上去哪里自习？在重邮，我们从这些小问题出发，做出了能查课表、找空教室的「We 重邮」。</p>
+          <p>从第一张草图到每一次上线，四个部门的同学一起做决定。毕业前，我们把代码和经验交给下一届，让校园里的好点子一直有人维护。</p>
+          <div class="facts"><div><b>2017</b>成立于重庆</div><div><b>4</b>协作部门</div><div><b>6</b>技术组别</div></div>
+        </div>
+        <div class="studio-frame"><img loading="lazy" width="1536" height="1024" src="assets/studio.webp" alt="山景窗前，一群同学正在工作室交流代码和设计的像素插画"><span class="corner"><i data-icon="heart"></i> 蓝山工作室</span></div>
+      </div>
+    </section>
+    <section id="departments" class="wrap reveal">
+      <div class="section-head">
+        <div><div class="kicker"><span data-icon="star"></span><span data-pixel="OUR TEAM">OUR TEAM</span></div><h2>部门介绍</h2></div>
+        <button class="btn small-btn" data-quiz><span data-icon="compass"></span>测测适合我的方向</button>
+      </div>
+      <div class="workbench">
+        <div class="editor-bar">
+          <span class="lamps" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="workspace-name">lanshan-studio / teams</span>
+          <button id="copy-code">复制代码</button>
+        </div>
+        <div class="editor-body">
+          <div class="explorer">
+            <div class="explorer-head">文件目录</div>
+            <div class="tree" aria-label="选择部门与组别"></div>
+            <label class="compact-tree">切换方向<select id="file-select"></select></label>
+          </div>
+          <div class="source-area">
+            <div class="editor-tabs"><span id="filename"></span><span id="language"></span></div>
+            <pre class="source" aria-label="代码示例" tabindex="0"><code></code></pre>
+            <div class="terminal">
+              <div class="terminal-bar"><strong>输出预览</strong><button id="run-demo"><span data-icon="play"></span>切换示例</button></div>
+              <div class="result-line" aria-live="polite"><b aria-hidden="true">$</b><samp id="log"></samp></div>
+            </div>
+          </div>
+          <div class="team-readme" aria-live="polite"></div>
+        </div>
+        <div class="editor-foot"><span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="3" r="2"/><circle cx="5" cy="15" r="2"/><circle cx="13" cy="5" r="2"/><path d="M5 5v8m0 0c0-4 8-1 8-6"/></svg> main</span><span id="code-path"></span><span>UTF-8</span></div>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div><div class="kicker"><span data-icon="star"></span><span data-pixel="PROJECTS">PROJECTS</span></div><h2>项目图鉴</h2></div>
+          <div class="filters" aria-label="项目筛选">
+            <button aria-pressed="true" data-filter="all">全部</button>
+            <button aria-pressed="false" data-filter="live">进行中</button>
+            <button aria-pressed="false" data-filter="done">已完成</button>
+          </div>
+        </div>
+        <div class="showcase">
+          <div class="project-list" aria-label="选择体验项目"></div>
+          <div class="showcase-body">
+            <div class="project-story" aria-live="polite"></div>
+            <div class="monitor">
+              <img src="assets/desk.webp" width="1536" height="1024" loading="lazy" alt="">
+              <div class="screen" role="group" aria-label="项目互动演示"></div>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer">屏幕内为可操作的本地演示，数据与项目进度仅供示意。</p>
+      </div>
+    </section>
+    <section id="alumni" class="wrap reveal">
+      <div class="section-head">
+        <div><div class="kicker"><span data-icon="star"></span><span data-pixel="ALUMNI">ALUMNI</span></div><h2>毕业去向</h2></div>
+        <p>选择一位同学，跟着飞机从重庆出发。</p>
+      </div>
+      <div class="flight-board">
+        <div class="ticket">
+          <div class="boarding-top">
+            <span class="air-brand"><svg viewBox="0 0 43 28" fill="currentColor" aria-hidden="true"><path d="M0 2h41L21 27H10l7-9h-5l-4-5h13l3-4H5z"/><path fill="#ffc636" d="M27 27 42 9v18z"/></svg><span data-pixel="LANSHAN AIR">LANSHAN AIR</span></span>
+            <span class="ticket-title">登机牌 <small>BOARDING PASS</small></span>
+          </div>
+          <div class="flight-scene">
+            <div class="skyline" aria-hidden="true">
+              <img class="cq" loading="lazy" width="2172" height="724" src="assets/city.webp" alt="">
+              <img class="panorama" loading="lazy" width="1254" height="1254" src="assets/atlas.webp" alt="">
+              <img class="bj" loading="lazy" width="2172" height="724" src="assets/beijing.webp" alt="">
+            </div>
+            <div class="airspace" aria-hidden="true">
+              <svg class="arc" viewBox="0 0 600 200" preserveAspectRatio="none">
+                <path id="route" d="M84 149 C170 8 430 8 516 149"/>
+                <use href="#route" class="flown"/>
+              </svg>
+              <div class="jet"></div>
+              <div class="airport from"><i></i>重庆</div>
+              <div class="airport to"><i></i><span id="arrival"></span></div>
+            </div>
+          </div>
+          <div class="ticket-paper">
+            <div class="boarding-details">
+              <div class="airport-codes"><b>CKG</b><span><svg viewBox="0 0 34 30" aria-hidden="true"><path fill="currentColor" d="M1 6h4l6 6h6L11 1h5l11 11h3q4 1 4 3t-4 3h-3L16 29h-5l6-11h-6l-6 6H1l4-9z"/></svg></span><b id="arrival-code"></b></div>
+              <div id="traveller" aria-live="polite"></div>
+            </div>
+            <div class="stub" aria-hidden="true"><b id="flight-no"></b><div class="bars"></div><span>虚构示例</span></div>
+          </div>
+        </div>
+        <div class="manifest">
+          <div class="manifest-head"><h3>毕业生名册</h3><strong>虚构示例</strong></div>
+          <div class="columns" aria-hidden="true"><span>姓名</span><span>组别</span><span>城市</span><span>入职企业</span><span>毕业时间</span></div>
+          <div id="alumni-list" aria-label="毕业生去向"></div>
+        </div>
+      </div>
+      <p class="disclaimer">演示名单中的姓名、组别和任职关系均为虚构，不代表蓝山工作室的真实就业情况。</p>
+    </section>
+    <section id="join">
+      <div class="wrap reveal">
+        <div class="join-copy">
+          <div class="kicker"><span data-icon="star"></span><span data-pixel="JOIN US">JOIN US</span></div>
+          <h2>下一段旅程，<br>一起出发吧！</h2>
+          <p><span>带上一个你的创意和想法，</span><span>来和我们一起做有意思的工作。</span></p>
+          <button class="btn primary" data-quiz><span data-icon="compass"></span>寻找我的方向</button>
+        </div>
+        <div class="join-info">
+          <div class="join-invite">
+            <h3><i data-icon="flag"></i>蓝山2026秋季交流群</h3>
+            <p>用 QQ 扫码进群，和学长学姐聊聊各组的招新安排。</p>
+          </div>
+          <button class="qr-frame" id="zoom-qr" aria-haspopup="dialog" aria-label="放大招新群二维码">
+            <span class="code-sky" aria-hidden="true"><span data-icon="star"></span><span data-pixel="JOIN LANSHAN">JOIN LANSHAN</span><span data-icon="star"></span></span>
+            <span class="qr-window"><img src="assets/qq.svg" width="592" height="592" alt="蓝山2026秋季交流群 QQ 二维码"></span>
+            <svg class="qr-ridge" viewBox="0 0 120 18" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="#60c4ff" d="M0 0h120v18H0z"/>
+              <path fill="#fffdfa" class="cloud-flight" d="M8 6h4V4h3V2h7v2h4v2h6v2H8zM87 5h5V3h7v2h7v2H87zM-38 8h7V5h6v2h6v3h-19z"/>
+              <path fill="#477deb" d="M0 13h8v-3h6V8h4v2h8v2h9V9h4V7h6V4h6v4h5v2h7V8h5V6h8v2h4v3h10V9h4V7h6v3h4v2h16v6H0z"/>
+              <path fill="#153d8d" d="M0 15h9v-2h9v-2h5v-1h9v3h10v-2h5V9h5V6h4V4h4V2h4v3h3v2h4v2h4v3h11v-2h5V9h6v2h6v2h10v-2h7v7H0z"/>
+              <path fill="#fff" d="M54 7h2V4h4V2h4v3h3v2h-5V6h-2v2h-3V7z"/>
+              <path fill="#133566" d="M0 1h120v1H0z"/>
+              <g class="cable-car">
+                <path fill="#102b55" d="M3 0h6v2H7v2h3v1h2v8h-1v1H1v-1H0V5h2V4h3V2H3z"/>
+                <path fill="#ff4b27" d="M1 6h10v7H1z"/>
+                <path fill="#ffc343" d="M2 5h8v1H2zM1 11h10v1H1z"/>
+                <path fill="#dffaff" d="M1 7h3v3H1zM5 7h2v3H5zM8 7h3v3H8z"/>
+              </g>
+              <path fill="#73d06a" d="M0 10h6v2h4v2h9v2h12v2H0zM96 16h9v-2h6v-2h9v6H96z"/>
+            </svg>
+          </button>
+          <span class="qr-hint">点击二维码放大</span>
+          <div class="group-number"><span>QQ群号 <b id="qq-number">1065475643</b></span><button id="copy-qq">复制群号</button></div>
+          <small>招新时间及报名方式以群内最新通知为准。</small>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="#home" class="brand"><img src="assets/mark.svg" alt="" width="40" height="30">蓝山工作室</a><span>© 2026 LanShan Studio · 重庆邮电大学</span><a href="#home">回到山顶</a></div></footer>
+  <dialog id="detail" aria-labelledby="modal-title"><button class="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
+  <div role="status" id="toast"></div>
+  <script src="data.js"></script>
+  <script src="headline.js"></script>
+  <script src="demos.js"></script>
+  <script src="icons.js"></script>
+  <script src="flight-art.js"></script>
+  <script src="main.js"></script>
+  <script src="editor.js"></script>
+  <script src="flights.js"></script>
+  <script src="atmosphere.js"></script>
+</body>
+</html>

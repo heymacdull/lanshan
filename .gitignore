@@ -1,0 +1,12 @@
+.DS_Store
+._*
+.openai/
+__pycache__/
+*.py[cod]
+*.zip
+.env
+.env.*
+*.key
+*.pem
+/index.htm
+/版本2/预览/

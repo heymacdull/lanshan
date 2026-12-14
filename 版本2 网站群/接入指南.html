@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博达 VSB 接入指南 · 蓝山工作室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#14243b;background:#f3f6fa;font:16px/1.76 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:radial-gradient(ellipse at 86% 130%,#195695,transparent 60%),#08182d;color:white}
+.wrap,main{width:min(92%,1040px);margin:auto}header .wrap{padding:34px 0}
+.top,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top{color:#95d7ff;font:600 12px/1.5 monospace;letter-spacing:2px}.top img{width:164px;height:auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.2;margin:36px 0 12px}h2{font-size:25px;line-height:1.4;margin:40px 0 16px}
+p{margin:0 0 16px}header p{color:#c7daee}header a{color:#fff;text-decoration:none;border-bottom:1px solid #8aceff}
+nav{justify-content:flex-start;gap:10px 24px;margin-top:24px;font-size:15px}
+a{color:#175eb7;text-underline-offset:4px}a:hover{color:#3289f5}header a:hover{color:#9ef1ff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps section,details{border:1px solid #d7e0ea;background:#fff;border-radius:12px}
+.steps section{padding:20px;font-size:15px;color:#405570}
+section b{display:block;font-size:17px;color:#12284a;margin-bottom:8px}
+section strong{font:600 15px monospace;color:#2261bd;margin-right:9px}
+aside{border-left:3px solid #de892c;padding:12px 18px;margin:18px 0;background:#fff7eb;color:#79430a;font-size:15px}
+details{margin:10px 0;overflow:hidden}details[open]{border-color:#69a3e4}
+summary{list-style:none;display:grid;align-items:center;gap:14px;grid-template-columns:32px 1fr auto 18px;padding:17px 20px;cursor:pointer}
+summary::-webkit-details-marker{display:none}summary:hover{background:#f8fbff}summary:after{content:"+";font:22px monospace;color:#2566bb}details[open] summary:after{content:"−"}
+summary small{font-size:14px;color:#57708d;margin-left:10px}.num{font:600 16px monospace;color:#2a72ce}
+code{font:14px/1.5 ui-monospace,monospace;color:#215593;background:#eaf3ff;padding:2px 7px;border-radius:5px}
+.body{padding:2px 24px 22px}.body p{color:#344b66}
+.bar{background:#142f4b;color:#d6e7fb;font:14px monospace;border-radius:8px 8px 0 0;padding:10px 14px}
+button{border:1px solid #76bcf7;background:#1e466c;color:white;border-radius:6px;padding:7px 14px;font:inherit;cursor:pointer}
+button:hover{background:#2564a1}pre{margin:0;padding:20px;background:#0b1929;color:#c6e7fd;overflow:auto;font:14px/1.65 ui-monospace,monospace;max-height:430px;border-radius:0 0 8px 8px}
+label{display:flex;align-items:baseline;gap:12px;padding:8px 0}input{width:16px;height:16px;flex:none}
+footer{font-size:14px;color:#576b81;padding:20px 0 56px;margin-top:28px;border-top:1px solid #cbd9e6}#status{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0e2a48;color:white;border-radius:8px;padding:9px 20px}#status:empty{display:none}
+@media(max-width:720px){.steps{grid-template-columns:1fr;gap:10px}.top img{width:138px}summary{grid-template-columns:24px minmax(0,1fr) 16px;gap:6px 10px;padding:15px}summary code{grid-row:2;grid-column:2;justify-self:start}summary:after{grid-row:1;grid-column:3}summary small{display:block;margin:0}.body{padding:0 14px 16px}.bar{gap:8px;font-size:12px;padding:10px}.wrap,main{width:91%}pre{padding:12px}}
+</style></head>
+<body id="top"><header><div class="wrap"><div class="top"><img src="images/lslogo.png" alt="蓝山工作室"><span>VSB / 02</span></div>
+<h1>博达网站群接入指南</h1><p>3 张文件模板 · 12 份组件样式 · 重庆邮电大学蓝山工作室</p>
+<nav><a href="index.html">预览首页 ↗</a><a href="list.html">预览列表页 ↗</a><a href="content.html">预览正文页 ↗</a><a href="#home">首页组件</a><a href="#inner">二级页组件</a><a href="#release">发布检查</a></nav></div></header>
+<main>
+<h2>先在测试栏目建立模板</h2>
+<div class="steps">
+<section><b><strong>01</strong>导入三个页面</b>解压 lanshan-vsb.zip，保留目录结构。在「网站建设 → 文件模板管理」中逐个新建本地 HTML 模板，选用 index.html、list.html 和 content.html。确认图片、CSS 和 JS 已随模板上传。</section>
+<section><b><strong>02</strong>配置栏目与资料源</b>指定首页模板，把列表页和正文页绑定到项目栏目。按「导入参考」中的字段建立或映射扩展字段。CSV 用于核对和录入内容，请先匹配校内系统的导入格式。</section>
+<section><b><strong>03</strong>在模板中插入组件</b>展开下方对应项，按选择器找到容器。保留容器，清空其中的样例并插入组件。在组件的自定义样式中粘贴代码，选好资料源、输出数量和顺序，再预览页面。</section>
+</div>
+<aside>这份 ZIP 用于逐页建模，请勿用「站点恢复」导入。组件使用通用 FreeMarker 写法，学校安装版本的组件名称、可用变量和转义设置以后台样式编辑器为准。</aside>
+<p>下方的 <code>#ls-…</code> 代表 HTML 容器的 ID。使用原有字段时，把组件中的字段名改成后台对应的英文标识。不要把 FreeMarker 代码直接放进静态 HTML 或文章正文。</p>
+<h2 id="home">首页组件</h2>
+<details id="scenes"><summary>
+          <span class="num">01</span><span><b>首页轮播</b> <small>首页 · 图片列表</small></span>
+          <code>#ls-scenes</code></summary>
+          <div class="body"><p>取前 3 张。图片标题用于替代文字，顺序为蓝山之巅、山城夜航、地球轨道。若沿用模板图片，可保持原样。更换构图时同步调整 src/scenes.js 内的全景标记。</p>
+          <div class="bar"><span>components/scenes.ftl</span><button type="button" aria-label="复制首页轮播组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;#list list_images as image&gt;
+  &lt;#if image_index lt 3 &amp;&amp; (image.picUrl)?has_content&gt;
+    &lt;img class=&quot;scene&lt;#if image_index == 0&gt; in&lt;/#if&gt;&quot; src=&quot;${image.picUrl?html}&quot; alt=&quot;${(image.title!&#x27;&#x27;)?html}&quot; draggable=&quot;false&quot;&lt;#if image_index == 0&gt; fetchpriority=&quot;high&quot;&lt;/#if&gt;&gt;
+  &lt;/#if&gt;
+&lt;/#list&gt;
+</pre></div></details>
+<details id="about"><summary>
+          <span class="num">02</span><span><b>关于蓝山</b> <small>首页 · 单篇正文</small></span>
+          <code>#ls-about</code></summary>
+          <div class="body"><p>从工作室介绍栏目取 1 篇已发布文章，输出经编辑审核的正文。保留两段短文，避免粘贴带固定字号和宽度的排版。</p>
+          <div class="bar"><span>components/about.ftl</span><button type="button" aria-label="复制关于蓝山组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;#list list_news as entry&gt;
+  &lt;#if entry_index == 0&gt;&lt;div class=&quot;ls-copy&quot;&gt;${entry.content!&#x27;&#x27;}&lt;/div&gt;&lt;/#if&gt;
+&lt;/#list&gt;
+</pre></div></details>
+<details id="teams"><summary>
+          <span class="num">03</span><span><b>部门与技术组</b> <small>首页 · 标题列表</small></span>
+          <code>#ls-teams</code></summary>
+          <div class="body"><p>取 8 条。标题为组名，摘要为简介。lskey 填组别标识，lstech 为技术栈，多个值用空格、斜杠、空格分隔。星环和代码示例按 lskey 匹配。8 个标识为 product、ui、frontend、backend-java、backend-golang、backend-python、operations、security。</p>
+          <div class="bar"><span>components/teams.ftl</span><button type="button" aria-label="复制部门与技术组组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;#list list_news as entry&gt;
+  &lt;div class=&quot;ls-team&quot; data-key=&quot;${((entry.fields.lskey)!&#x27;&#x27;)?html}&quot;&gt;
+    &lt;h3&gt;${(entry.title!&#x27;&#x27;)?html}&lt;/h3&gt;
+    &lt;p&gt;${(entry.abstract!&#x27;&#x27;)?html}&lt;/p&gt;
+    &lt;span class=&quot;ls-tech&quot;&gt;${((entry.fields.lstech)!&#x27;&#x27;)?html}&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/#list&gt;
+</pre></div></details>
+<details id="projects"><summary>
+          <span class="num">04</span><span><b>项目图鉴</b> <small>首页 · 标题列表</small></span>
+          <code>#ls-projects</code></summary>
+          <div class="body"><p>首页建议取 6 条。标题为项目名，摘要为短介绍，标题图建议为 1440 × 900 的应用截图，正文在详情页展示。lskey 为唯一标识，lsstate 填 live 或 done，lslabel 为中文状态，lsyear 为时间段，lsowner 为负责组，lstech 为技术栈。lsdesc、lsissue、lssolution 分别为详细简介、问题和做法。保留项目表的标识可启用相应演示，新标识只显示自身资料。</p>
+          <div class="bar"><span>components/projects.ftl</span><button type="button" aria-label="复制项目图鉴组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;#list list_news as entry&gt;
+  &lt;article class=&quot;ls-project&quot; data-key=&quot;${((entry.fields.lskey)!&#x27;&#x27;)?html}&quot; data-state=&quot;${((entry.fields.lsstate)!&#x27;live&#x27;)?html}&quot;&gt;
+    &lt;#if (entry.picUrl)?has_content&gt;
+      &lt;img src=&quot;${entry.picUrl?html}&quot; alt=&quot;${(entry.title!&#x27;&#x27;)?html}界面&quot; width=&quot;1440&quot; height=&quot;900&quot; loading=&quot;lazy&quot;&gt;
+    &lt;/#if&gt;
+    &lt;h3&gt;&lt;a href=&quot;${(entry.url!&#x27;&#x27;)?html}&quot;&gt;${(entry.title!&#x27;&#x27;)?html}&lt;/a&gt;&lt;/h3&gt;
+    &lt;p class=&quot;ls-summary&quot;&gt;${(entry.abstract!&#x27;&#x27;)?html}&lt;/p&gt;
+    &lt;span class=&quot;ls-label&quot;&gt;${((entry.fields.lslabel)!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;span class=&quot;ls-year&quot;&gt;${((entry.fields.lsyear)!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;span class=&quot;ls-owner&quot;&gt;${((entry.fields.lsowner)!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;span class=&quot;ls-tech&quot;&gt;${((entry.fields.lstech)!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;p class=&quot;ls-desc&quot;&gt;${((entry.fields.lsdesc)!&#x27;&#x27;)?html}&lt;/p&gt;
+    &lt;p class=&quot;ls-issue&quot;&gt;${((entry.fields.lsissue)!&#x27;&#x27;)?html}&lt;/p&gt;
+    &lt;p class=&quot;ls-solution&quot;&gt;${((entry.fields.lssolution)!&#x27;&#x27;)?html}&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/#list&gt;
+</pre></div></details>
+<details id="more"><summary>
+          <span class="num">05</span><span><b>查看项目列表</b> <small>首页 · 标题列表</small></span>
+          <code>#ls-more</code></summary>
+          <div class="body"><p>资料源和项目图鉴一致。设置更多链接指向项目栏目，组件只输出 moreUrl。若当前组件不提供这个值，保留原链接并改为栏目的发布地址。</p>
+          <div class="bar"><span>components/more.ftl</span><button type="button" aria-label="复制查看项目列表组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;#if (moreUrl)?has_content&gt;
+  &lt;a href=&quot;${moreUrl?html}&quot;&gt;项目列表&lt;span aria-hidden=&quot;true&quot;&gt; ↗&lt;/span&gt;&lt;/a&gt;
+&lt;/#if&gt;
+</pre></div></details>
+<details id="graduates"><summary>
+          <span class="num">06</span><span><b>毕业去向</b> <small>首页 · 标题列表</small></span>
+          <code>#ls-graduates</code></summary>
+          <div class="body"><p>取全部获准展示的记录，按毕业年份倒序排列，页面每 7 人翻页。标题为姓名，lsteam 为组别标识，lscity 为城市，lsdest 为毕业去向，lsyear 为四位毕业年份，lsrole 为可选岗位。测试资料 lsdemo 填 1，真实资料留空。替换包括 .ls-samples 在内的全部内部内容，切勿将虚构样例混进正式名单。</p>
+          <div class="bar"><span>components/graduates.ftl</span><button type="button" aria-label="复制毕业去向组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;#list list_news as entry&gt;
+  &lt;div class=&quot;ls-graduate&quot; data-demo=&quot;${((entry.fields.lsdemo)!&#x27;&#x27;)?html}&quot; data-team=&quot;${((entry.fields.lsteam)!&#x27;&#x27;)?html}&quot;&gt;
+    &lt;span class=&quot;ls-name&quot;&gt;${(entry.title!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;span class=&quot;ls-team&quot;&gt;${((entry.fields.lsteam)!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;span class=&quot;ls-city&quot;&gt;${((entry.fields.lscity)!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;span class=&quot;ls-dest&quot;&gt;${((entry.fields.lsdest)!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;span class=&quot;ls-year&quot;&gt;${((entry.fields.lsyear)!&#x27;&#x27;)?html}&lt;/span&gt;
+    &lt;span class=&quot;ls-role&quot;&gt;${((entry.fields.lsrole)!&#x27;&#x27;)?html}&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/#list&gt;
+</pre></div></details>
+<details id="join"><summary>
+          <span class="num">07</span><span><b>加入我们</b> <small>首页 · 标题列表</small></span>
+          <code>#ls-join</code></summary>
+          <div class="body"><p>取最新 1 条。标题为群名，摘要为入群提示，标题图为正方形二维码，lsqq 为群号。二维码请保留四周留白，检查放大后的识别效果。</p>
+          <div class="bar"><span>components/join.ftl</span><button type="button" aria-label="复制加入我们组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;#list list_news as entry&gt;
+  &lt;#if entry_index == 0&gt;
+    &lt;h3&gt;${(entry.title!&#x27;&#x27;)?html}&lt;/h3&gt;
+    &lt;p&gt;${(entry.abstract!&#x27;&#x27;)?html}&lt;/p&gt;
+    &lt;#if (entry.picUrl)?has_content&gt;
+      &lt;button type=&quot;button&quot; class=&quot;qr-frame&quot; id=&quot;zoom-qr&quot; aria-label=&quot;放大招新群二维码&quot; aria-haspopup=&quot;dialog&quot;&gt;
+        &lt;span class=&quot;qr-window&quot;&gt;&lt;img src=&quot;${entry.picUrl?html}&quot; width=&quot;592&quot; height=&quot;592&quot; alt=&quot;${(entry.title!&#x27;&#x27;)?html}二维码&quot;&gt;&lt;/span&gt;
+        &lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;
+      &lt;/button&gt;
+      &lt;span class=&quot;qr-hint&quot;&gt;点击二维码放大&lt;/span&gt;
+    &lt;/#if&gt;
+    &lt;#if (entry.fields.lsqq)?has_content&gt;
+      &lt;div class=&quot;group-number&quot;&gt;&lt;span&gt;QQ群号 &lt;b id=&quot;qq-number&quot;&gt;${entry.fields.lsqq?html}&lt;/b&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; id=&quot;copy-qq&quot;&gt;复制群号&lt;/button&gt;&lt;/div&gt;
+    &lt;/#if&gt;
+    &lt;small&gt;招新时间及报名方式以群内最新通知为准。&lt;/small&gt;
+  &lt;/#if&gt;
+&lt;/#list&gt;
+</pre></div></details>
+<h2 id="inner">列表页与正文页组件</h2>
+<details id="catalog"><summary>
+          <span class="num">08</span><span><b>项目栏目</b> <small>列表页 · 静态翻页标题列表</small></span>
+          <code>#ls-catalog</code></summary>
+          <div class="body"><p>使用和首页相同的项目资料源。设置每页条数和分页样式，保留行 ID、行显示方式及 cssPageBar。整体替换列表和分页。不要在页面中再放第二个同名分页容器。</p>
+          <div class="bar"><span>components/catalog.ftl</span><button type="button" aria-label="复制项目栏目组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;div id=&quot;ls-list&quot;&gt;
+  &lt;ol class=&quot;ls-entries&quot;&gt;
+    &lt;#list list_news as entry&gt;
+      &lt;li id=&quot;${entry.lineID}&quot; style=&quot;${entry.lineShowStyle}&quot;&gt;
+        &lt;a class=&quot;ls-entry&quot; href=&quot;${entry.url?html}&quot;&gt;
+          &lt;div class=&quot;ls-summary&quot;&gt;
+            &lt;h2&gt;${(entry.title!&#x27;&#x27;)?html}&lt;/h2&gt;
+            &lt;p&gt;${(entry.abstract!&#x27;&#x27;)?html}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;span class=&quot;ls-status&lt;#if ((entry.fields.lsstate)!&#x27;&#x27;) == &#x27;done&#x27;&gt; ls-done&lt;/#if&gt;&quot;&gt;${((entry.fields.lslabel)!&#x27;项目&#x27;)?html}&lt;/span&gt;
+          &lt;span class=&quot;ls-year&quot;&gt;${((entry.fields.lsyear)!&#x27;&#x27;)?html}&lt;/span&gt;
+          &lt;span class=&quot;ls-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/#list&gt;
+  &lt;/ol&gt;
+  &lt;#if !list_news?has_content&gt;&lt;p&gt;项目资料暂未发布。&lt;/p&gt;&lt;/#if&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ls-end&quot;&gt;&lt;div id=&quot;ls-pagination&quot;&gt;${cssPageBar!&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;
+</pre></div></details>
+<details id="content"><summary>
+          <span class="num">09</span><span><b>项目正文</b> <small>正文页 · 文章内容</small></span>
+          <code>#ls-content</code></summary>
+          <div class="body"><p>读取当前文章。标题、发布时间和正文由平台输出，状态、时间段、负责组与项目列表共用。保留 vsb_contentid、正文分页和栏目返回链接。只使用经审核的富文本。</p>
+          <div class="bar"><span>components/content.ftl</span><button type="button" aria-label="复制项目正文组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;div class=&quot;ls-article-head&quot;&gt;
+  &lt;h1&gt;${(title!&#x27;&#x27;)?html}&lt;/h1&gt;
+  &lt;div class=&quot;ls-meta&quot;&gt;
+    &lt;#if (fields.lslabel)?has_content&gt;&lt;span class=&quot;ls-status&quot;&gt;${fields.lslabel?html}&lt;/span&gt;&lt;/#if&gt;
+    &lt;#if (fields.lsyear)?has_content&gt;&lt;span&gt;${fields.lsyear?html}&lt;/span&gt;&lt;/#if&gt;
+    &lt;#if (fields.lsowner)?has_content&gt;&lt;span&gt;${fields.lsowner?html}&lt;/span&gt;&lt;/#if&gt;
+    &lt;#if (showDate)?has_content&gt;&lt;span&gt;发布于 ${showDate?html}&lt;/span&gt;&lt;/#if&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ls-prose&quot;&gt;
+  &lt;div id=&quot;${vsb_contentid}&quot;&gt;${content!&#x27;&#x27;}&lt;/div&gt;
+  &lt;#if (list_page)?has_content &amp;&amp; list_page?size gt 1&gt;
+    &lt;nav aria-label=&quot;正文分页&quot;&gt;
+      &lt;#list list_page as part&gt;
+        &lt;a href=&quot;${part.url?html}&quot;&gt;第 ${part.pos} 页&lt;/a&gt;
+      &lt;/#list&gt;
+    &lt;/nav&gt;
+  &lt;/#if&gt;
+&lt;/div&gt;
+&lt;#if (columnUrl)?has_content&gt;
+  &lt;div id=&quot;ls-return&quot;&gt;&lt;a href=&quot;${columnUrl?html}&quot;&gt;&lt;span class=&quot;ls-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;返回${(columnName!&#x27;项目图鉴&#x27;)?html}&lt;/a&gt;&lt;/div&gt;
+&lt;/#if&gt;
+</pre></div></details>
+<details id="navigation"><summary>
+          <span class="num">10</span><span><b>顶部导航</b> <small>列表页和正文页 · 网站导航</small></span>
+          <code>#ls-navigation</code></summary>
+          <div class="body"><p>若网站群中有相应导航栏目，按顺序输出。导航指向首页分屏时，可直接沿用原有导航，将 index.html 改为首页的发布地址，并保留 #home、#about、#departments、#projects、#alumni。另行检查右侧 #join 和页脚。</p>
+          <div class="bar"><span>components/navigation.ftl</span><button type="button" aria-label="复制顶部导航组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;ul class=&quot;ls-links&quot;&gt;
+  &lt;#list list_menu as item&gt;
+    &lt;li&gt;&lt;a href=&quot;${item.url?html}&quot;&lt;#if item.isFocus&gt; aria-current=&quot;true&quot;&lt;/#if&gt;&gt;${item.title?html}&lt;/a&gt;&lt;/li&gt;
+  &lt;/#list&gt;
+&lt;/ul&gt;
+</pre></div></details>
+<details id="position"><summary>
+          <span class="num">11</span><span><b>当前位置</b> <small>列表页和正文页 · 当前位置</small></span>
+          <code>#ls-position</code></summary>
+          <div class="body"><p>按栏目层级输出面包屑路径。前项链接到对应栏目，末项为当前位置。检查实际发布地址能否从多层目录返回栏目和首页。</p>
+          <div class="bar"><span>components/position.ftl</span><button type="button" aria-label="复制当前位置组件代码">复制代码</button></div>
+          <pre tabindex="0">&lt;#list list_menu as crumb&gt;
+  &lt;#if crumb_index gt 0&gt;&lt;span class=&quot;ls-sep&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/#if&gt;
+  &lt;#if (crumb.linkUrl)?has_content &amp;&amp; crumb_has_next&gt;
+    &lt;a href=&quot;${crumb.linkUrl?html}&quot;&gt;${crumb.name?html}&lt;/a&gt;
+  &lt;#else&gt;
+    &lt;span&lt;#if !crumb_has_next&gt; aria-current=&quot;page&quot;&lt;/#if&gt;&gt;${crumb.name?html}&lt;/span&gt;
+  &lt;/#if&gt;
+&lt;/#list&gt;
+</pre></div></details>
+<details id="column"><summary>
+          <span class="num">12</span><span><b>栏目名称</b> <small>列表页和正文页 · 栏目名称</small></span>
+          <code>#ls-column h1 / #ls-column p</code></summary>
+          <div class="body"><p>列表页替换 h1 中的文字，正文页替换 p 中的文字。保留外层标题或段落。栏目固定时也可以直接使用“项目图鉴”。</p>
+          <div class="bar"><span>components/column.ftl</span><button type="button" aria-label="复制栏目名称组件代码">复制代码</button></div>
+          <pre tabindex="0">${(columnName!&#x27;项目图鉴&#x27;)?html}
+</pre></div></details>
+<h2 id="release">发布前逐项检查</h2>
+<label><input type="checkbox">预览一篇已发布的测试文章，确认栏目标题、面包屑、翻页和返回链接都指向本站。设置动态页面标题和描述，移除示例文章的标题。</label>
+<label><input type="checkbox">检查模板属性和实际发布后缀。检查页眉、页脚、招新和品牌链接，尤其是多层目录中的首页地址。验证三张页面中的本地资源均能加载。</label>
+<label><input type="checkbox">核实项目截图与进度、群二维码及地图素材。20 条毕业样例全为虚构，正式发布前换成可公开名单，或让栏目保持空白。同步更新样例说明。</label>
+<label><input type="checkbox">用手机和桌面检查轮播、滚动、代码卡片、项目预览、名单翻页和招新弹窗。请在同源 HTTP 或 HTTPS 下测试任务卡导出。</label>
+<footer>可参照<a href="https://www.chinawebber.com/info/1302/2758.htm">博达模板属性说明</a>核对发布设置。组件变量示例见<a href="https://cqunews.github.io/boda-component-docs/components/013">标题列表</a>、<a href="https://cqunews.github.io/boda-component-docs/components/014">静态翻页列表</a>和<a href="https://cqunews.github.io/boda-component-docs/components/020">文章内容</a>。<a href="#top">回到顶部 ↑</a></footer>
+</main><div id="status" role="status"></div>
+<script>
+const statusArea=document.getElementById('status');
+let timer;
+document.querySelectorAll('button').forEach(button=>button.addEventListener('click',async()=>{
+  const pre=button.closest('details').querySelector('pre');
+  let copied=false;
+  try{await navigator.clipboard.writeText(pre.textContent);copied=true}
+  catch(error){
+    const range=document.createRange(), selection=window.getSelection();
+    range.selectNodeContents(pre);selection.removeAllRanges();selection.addRange(range);
+    try{copied=document.execCommand('copy')}catch(ignored){}
+    if(copied)selection.removeAllRanges();
+  }
+  statusArea.textContent=copied?'已复制组件代码':'已选中代码，请按 ⌘C 或 Ctrl+C 复制';
+  clearTimeout(timer);timer=setTimeout(()=>statusArea.textContent='',3000);
+}));
+</script></body></html>

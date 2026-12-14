@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>重邮新生工具箱</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;--ink:#283846;--soft:#747f88;--orange:#ec641f;--border:#e9e6de;background:#f8f8f4;color:var(--ink);font:16px "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+svg{display:block;flex-shrink:0}
+header,.logo,nav,.user,.heading,.filters,.schedule li,.check,.row,.progress,.target,.go,.university,.counter,.task-title,.marker{display:flex;align-items:center}
+header{height:72px;justify-content:space-between;padding:0 44px;background:white;border-bottom:1px solid var(--border)}
+.logo{font-size:22px;font-weight:800;gap:12px}
+nav{height:100%;gap:40px;margin-left:-45px;color:#65727d;font-size:16px}
+nav b{color:var(--orange);position:relative;line-height:72px}
+nav b:after{content:"";position:absolute;bottom:0;left:10%;width:80%;height:4px;background:#ff7b30;border-radius:5px 5px 0 0}
+.user{gap:10px;font-size:15px;font-weight:550}
+main{margin:22px 44px}
+.progress{height:164px;border-radius:18px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(100deg,#ffedd4 2%,#fff1d5 40%,#ffe6be 78%);border:1px solid #f7dfbf}
+.copy{margin-left:31px;width:414px}
+.university{font-size:15px;letter-spacing:.05em;font-weight:550;color:#955124;gap:10px}
+.university span{width:4px;height:4px;border-radius:50%;background:#c58042}
+.row{gap:17px;margin:7px 0 13px}
+h1,h2,p{margin:0}
+h1{font-size:28px;font-weight:800;letter-spacing:.025em}
+.counter{color:#b2430b;font-size:15px;font-weight:600;gap:4px;padding:5px 12px 5px;background:#ffdbb4;border-radius:16px}
+.counter b{font:700 18px Arial}
+.rail{height:11px;background:#f4d5ac;border-radius:8px;position:relative}
+.rail i{display:block;width:50%;height:100%;background:linear-gradient(90deg,#ff983e,#f36c24);border-radius:8px}
+.rail i:after{content:"";height:9px;width:9px;position:absolute;top:-2px;left:calc(50% - 8px);border:3px solid white;background:#f16b2b;border-radius:50%;box-shadow:0 1px 3px #a4521c4d}
+#campus{position:absolute;right:0;top:0;height:100%;width:auto;z-index:-1}
+.board{display:grid;grid-template-columns:1.14fr 1fr;gap:20px;margin-top:20px}
+article{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:0 4px 7px #4b3b1404;height:418px}
+.heading{height:66px;justify-content:space-between;padding:0 23px}
+.heading h2{font-size:20px}
+.filters{font-weight:500;font-size:14px;gap:5px;background:#f3f4f4;padding:3px;border-radius:9px;color:var(--soft)}
+.filters>*{padding:5px 13px}
+.filters b{color:var(--orange);background:white;border-radius:7px;box-shadow:0 1px 3px #a1541620}
+.schedule{list-style:none;margin:0;padding:0 21px}
+.schedule li{gap:14px;padding:0 9px;height:55px;font-size:17px;border-top:1px solid #eef0ef}
+.schedule li.cur{background:#fff4e6;border-color:transparent;border-radius:10px;position:relative}
+.schedule li.cur+li{border-top:0}
+.schedule .name{font-weight:550}
+.schedule li.complete .name{color:#7d898b;text-decoration:line-through;text-decoration-color:#a7adaf}
+.check{height:23px;width:23px;justify-content:center;border:1.7px solid #cad1d2;border-radius:50%}
+.complete .check{background:#42ae8e;border-color:#42ae8e}
+.cur .check{border:2px solid #ff843c;background:#fff}
+.cur .check:after{content:"";width:9px;height:9px;background:#ff843c;border-radius:50%}
+.cur .name{color:#c35116}
+.schedule small{margin-left:auto;color:#7d898f;font-size:14px}
+.schedule em{border-radius:6px;background:#ffd8b5;color:#b54209;font-size:13px;font-style:normal;font-weight:600;padding:3px 8px}
+.cur small{color:#ac582b}
+.key{font-size:14px;color:#848d93}
+#map{width:calc(100% - 38px);height:266px;border-radius:12px;background:#fcf5e9;margin:0 19px}
+.target{height:84px;gap:12px;padding:0 21px}
+.marker{background:#ffead6;border-radius:12px;width:43px;height:43px;justify-content:center}
+.target small{color:#899195;font-size:13px}.target b{display:block;font-size:17px;margin-top:2px}
+.go{margin-left:auto;padding:10px 16px;gap:8px;background:var(--orange);color:white;border-radius:10px;font-size:15px;font-weight:600}
+</style>
+<header>
+ <div class="logo">
+  <svg width="40" height="40" viewBox="0 0 40 40"><rect y="1" width="40" height="38" rx="12" fill="#ff772d"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M16 12V10a4 3 0 0 1 8 0V12M10 28V19Q10 11 20 11T30 19V28Q30 31 27 31H13Q10 31 10 28Z"/><path d="M14 27V23Q14 21 16 21H24Q26 21 26 23V27M18 16H22"/></g></svg>
+  重邮新生工具箱
+ </div>
+ <nav><b>报到首页</b><span>校园指南</span><span>常见问题</span></nav>
+ <div class="user">
+  <svg width="35" height="35" viewBox="0 0 36 36"><clipPath id="av"><circle cx="18" cy="18" r="18"/></clipPath><g clip-path="url(#av)"><rect width="36" height="36" fill="#ffe6bc"/><path d="M4 38Q6 26 18 26T32 38" fill="#568ac7"/><circle cx="18" cy="17" r="10" fill="#f4be8e"/><path d="M8 20Q3 6 16 5Q31 3 28 20L22 12Q18 16 8 17" fill="#333f50"/><path d="M16 22Q18 24 20 22" stroke="#ae5539" stroke-linecap="round" fill="none"/><circle cx="14" cy="18" r="1.1" fill="#312921"/><circle cx="22" cy="18" r="1.1" fill="#312921"/></g></svg>
+  蓝山同学
+  <svg width="13" height="8" viewBox="0 0 13 8"><path d="M1 1L6.5 6L12 1" stroke="#77838d" fill="none" stroke-width="1.6"/></svg>
+ </div>
+</header>
+<main>
+ <section class="progress">
+ <div class="copy">
+  <div class="university">重庆邮电大学<span></span>2026 级新生</div>
+  <div class="row"><h1>我的报到进度</h1><div class="counter">已完成 <b>3</b> / 6</div></div>
+  <div class="rail"><i></i></div>
+ </div>
+ <svg id="campus" viewBox="0 0 610 164" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="hill"><stop stop-color="#f4d79a" stop-opacity="0"/><stop offset=".25" stop-color="#accdb3"/><stop offset="1" stop-color="#93c8ad"/></linearGradient>
+    <symbol id="tree" viewBox="0 0 40 65"><ellipse cx="22" cy="26" rx="17" ry="25" fill="#478f7d"/><ellipse cx="17" cy="22" rx="14" ry="20" fill="#70b594"/><path d="M20 64V23M20 42L11 32M20 32L27 23" stroke="#366c67" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+    <pattern id="facade" width="16" height="17" patternUnits="userSpaceOnUse"><rect width="16" height="17" fill="#fff3ce"/><rect x="3" y="3" width="10" height="10" fill="#65919e"/><rect x="3" y="3" width="10" height="2" fill="#426277"/><path d="M8 3V13" stroke="#fff3ce"/></pattern>
+    <symbol id="bus" viewBox="0 0 120 47"><rect x="1" y="3" width="114" height="35" rx="7" fill="#e98539"/><path d="M1 11Q1 3 8 3H103Q111 3 113 11L119 28H1Z" fill="#fffcdf"/><path d="M5 11H109L114 25H5Z" fill="#366274"/><path d="M6 11H109" stroke="#8bb4bd" stroke-width="3"/><path d="M19 10V26M33 10V26M47 10V26M61 10V26M75 10V26M94 10V26" stroke="#fffcdf" stroke-width="3"/><path d="M79 11H90V37H79Z" fill="#3d6378"/><circle cx="19" cy="38" r="8" fill="#254156"/><circle cx="100" cy="38" r="8" fill="#254156"/><circle cx="19" cy="38" r="3" fill="#aec5ce"/><circle cx="100" cy="38" r="3" fill="#aec5ce"/></symbol>
+   </defs>
+   <circle cx="466" cy="61" r="45" fill="#ffbc63"/>
+   <path fill="#fff9ee" d="M105 56Q110 44 131 45Q141 18 165 38Q189 31 197 49Q212 47 218 56ZM477 40Q479 32 500 32Q517 8 537 29Q554 26 558 40Z"/>
+   <path fill="url(#hill)" d="M0 149L81 113L145 99L202 66L245 73L330 53L403 85L469 69L495 75L530 55L610 41V164H0Z"/>
+   <path fill="#7bbda2" d="M112 153L164 108L189 103L247 87L283 106L363 88L448 102L524 83L610 62V164H112Z"/>
+   <path d="M193 33q7 -2 11 5q3 -7 11 -8M226 20q6 0 9 5q4 -6 10 -5M247 37q4 0 7 4q4 -5 9 -5" stroke="#966a48" stroke-width="2" stroke-linecap="round" fill="none"/>
+   <path d="M335 100H445V141H335Z" fill="#ffe7bb"/>
+   <path d="M209 76H310V139H209ZM362 76H467V139H362Z" fill="url(#facade)"/>
+   <path d="M210 75H303V84H201ZM370 75H465L475 84H370Z" fill="#da6539"/>
+   <path d="M210 136H466" stroke="#c2754f" stroke-width="9"/>
+   <path d="M301 51H373V139H301Z" fill="#e78b5e"/>
+   <path d="M308 57H366V139H308Z" fill="#fff4d1"/>
+   <path d="M305 45H369L380 57H294Z" fill="#ce5e3a"/>
+   <path d="M337 45V9" stroke="#8a5950" stroke-width="2.5"/>
+   <path d="M338 10Q355 6 370 14L368 29Q356 23 338 26Z" fill="#f25b29"/>
+   <g fill="#6e929a"><path d="M315 83H359V137H315Z"/><path d="M313 63H361V79H313Z" fill="#ffdab1"/></g>
+   <text x="337" y="75" text-anchor="middle" font-family="Arial" font-size="11.5" font-weight="800" fill="#bc4c27" letter-spacing=".65">CQUPT</text>
+   <path d="M316 81V137M330 81V137M344 81V137M358 81V137" stroke="#fff3d2" stroke-width="5"/>
+   <path d="M312 138H362" stroke="#f8d0a3" stroke-width="9"/>
+   <path d="M36 164Q137 126 246 138T441 128T610 132V164Z" fill="#7cb573"/>
+   <use href="#tree" x="157" y="79" width="39" height="66"/><use href="#tree" x="191" y="108" width="26" height="39"/><use href="#tree" x="435" y="100" width="32" height="49"/><use href="#tree" x="473" y="84" width="38" height="67"/><use href="#tree" x="554" y="40" width="70" height="106"/>
+   <path d="M106 164Q177 143 290 145T476 143T610 145V164Z" fill="#ffe5ba"/>
+   <path d="M156 164Q286 151 382 154T610 154" stroke="#fff8df" fill="none" stroke-width="2" stroke-dasharray="22 8"/>
+   <use href="#bus" x="367" y="113" width="106" height="41"/>
+   <path d="M3 164Q91 151 115 126Q145 117 159 144Q182 128 195 157Q217 146 234 164Z" fill="#9fc971"/>
+   <path d="M492 164Q509 133 532 141Q544 120 562 130Q593 110 610 123V164Z" fill="#4b9f7f"/>
+   <path d="M534 164Q553 143 576 150Q589 137 610 146V164Z" fill="#aacf71"/>
+   <g fill="#ffda73"><circle cx="557" cy="140" r="4"/><circle cx="574" cy="137" r="3"/><circle cx="164" cy="158" r="3"/><circle cx="145" cy="150" r="4"/></g>
+ </svg>
+ </section>
+ <div class="board">
+  <article>
+   <div class="heading"><h2>报到清单</h2><div class="filters"><b>全部</b><span>待完成 3</span></div></div>
+   <ul class="schedule"></ul>
+  </article>
+  <article>
+   <div class="heading"><h2>校园报到路线</h2><span class="key">路线示意图</span></div>
+   <svg id="map" viewBox="0 0 448 266" preserveAspectRatio="xMidYMid slice">
+    <defs>
+     <pattern id="woods" width="23" height="23" patternUnits="userSpaceOnUse"><circle r="4" cx="12" cy="12" fill="#aedc9c" stroke="#a6ce8c"/></pattern>
+     <symbol id="hall" viewBox="0 0 56 42"><path d="M3 17H53V40H3Z" fill="#ce8853"/><path d="M3 16H53V36H3Z" fill="#fff3d0"/><path d="M11 6H45L56 18H0Z" fill="#ed8a4c"/><path d="M0 18H56" stroke="#bd7039" stroke-width="3"/><path d="M10 23H16V30H10ZM40 23H46V30H40ZM24 23H32V36H24Z" fill="#6b8491"/></symbol>
+     <symbol id="pin" viewBox="0 0 34 43"><path d="M17 42Q1 24 1 17A16 16 0 0 1 33 17Q33 24 17 42Z" fill="#ff742d" stroke="#fff" stroke-width="2"/><circle cx="17" cy="17" r="7" fill="#fff"/></symbol>
+    </defs>
+    <path fill="#d8ecc7" d="M0 0H128V55L90 80H0ZM283 0H448V69H386L360 48H283ZM0 169H98L149 266H0ZM225 163H342L352 266H250Z"/>
+    <path fill="url(#woods)" d="M0 0H109V52L95 71H0ZM356 0H448V54H397L363 36ZM0 184H72L107 266H0ZM244 196H323V266H269Z"/>
+    <path d="M407 -12Q393 20 421 53T421 131T438 195T429 276" stroke-width="19" fill="none" stroke="#a9dce7"/>
+    <path d="M-10 97H151M77 266V142M-10 157H138L196 105H287L340 151H456M0 229H210L233 188H395M150 -5V98L218 156V266M101 0V105L145 144V266M279 -12V85L343 149V266M170 34H281M392 -10V261M205 0V103" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M-10 203H109L173 136H242L281 95H396M44 4V133H163M172 261L194 199H351" stroke-width="5" stroke="#fff" fill="none"/>
+    <path d="M18 114H64V143H18ZM84 117H106V143H84ZM166 46H190V85H166ZM226 47H251V66H226ZM325 120H376V139H325ZM362 167H380V212H362ZM94 168H116V189H94ZM170 162H194V183H170ZM153 237H197V251H153Z" fill="#e8d9bd" stroke="#d9c8ab"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M52 229H143V157H218L279 95H344" stroke="white" stroke-width="11"/>
+     <path d="M52 229H143V157" stroke="#3eaa88" stroke-width="6"/>
+     <path d="M143 157H218L279 95H344" stroke="#ff7c2e" stroke-width="6" stroke-dasharray="9 9"/>
+    </g>
+    <use href="#hall" x="304" y="17" width="55" height="41"/>
+    <use href="#hall" x="110" y="61" width="52" height="39"/>
+    <use href="#hall" x="15" y="169" width="41" height="30"/>
+    <use href="#tree" x="356" y="16" width="21" height="36"/><use href="#tree" x="83" y="63" width="23" height="34"/><use href="#tree" x="56" y="159" width="26" height="38"/>
+    <circle cx="52" cy="229" r="8.5" fill="#3eaa88" stroke="white" stroke-width="3"/><circle cx="143" cy="157" r="9" fill="#3eaa88" stroke="white" stroke-width="3"/>
+    <circle cx="344" cy="95" r="10" fill="#ff7830" stroke="white" stroke-width="3"/><ellipse cx="344" cy="95" rx="21" ry="18" fill="#ff7625" opacity=".15"/>
+    <use href="#pin" x="327" y="55" width="34" height="43"/>
+    <g text-anchor="middle" font-size="14" font-weight="700" fill="#405044" stroke-width="5" stroke="#fffdf3" stroke-linejoin="round" paint-order="stroke">
+     <text x="51" y="217">校门</text><text x="144" y="130">学院迎新点</text>
+     <text x="234" y="210" fill="#687962" font-size="12" stroke-width="3">中心绿地</text>
+    </g>
+    <rect x="247" y="45" width="79" height="29" rx="8" fill="#e96523"/><text x="286.5" y="65" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">学生公寓</text>
+   </svg>
+   <div class="target">
+    <div class="marker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#e75f20" stroke-linejoin="round" stroke-width="1.9"><path d="M3 21H21M5 21V3H19V21M9 8H11M13 8H15M9 12H11M13 12H15M10 21V16H14V21"/></svg></div>
+    <div><small>下一站</small><b>学生公寓</b></div>
+    <div class="go"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 7L15 1L9 15L7 9Z" fill="#fff"/></svg>查看路线</div>
+   </div>
+  </article>
+ </div>
+</main>
+<script>
+const items=[['确认录取信息','线上办理'],['准备入学材料','出发前'],['完成学院报到','学院迎新点'],['办理宿舍入住','学生公寓'],['领取校园卡','校园卡中心'],['参加班级见面会','教学楼']];
+document.querySelector('.schedule').innerHTML=items.map(([name,place],i)=>`<li class="${i<3?'complete':i===3?'cur':''}"><span class="check">${i<3?'<svg width="14" height="12" viewBox="0 0 14 12"><path d="M1.5 6L5.5 10L12.5 2" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</span><span class="name">${name}</span>${i===3?'<em>下一步</em>':''}<small>${place}</small><svg width="8" height="14" viewBox="0 0 8 14"><path d="M1 2L6 7L1 12" stroke="#9da5a7" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></li>`).join('');
+</script></html>

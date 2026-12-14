@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040913">
+  <meta name="description" content="重庆邮电大学蓝山工作室，一个潜心技术，深耕开发，结伴成长的学生团队。认识部门，探索项目，查看招新信息。">
+  <title>蓝山工作室 · LANSHAN STUDIO</title>
+  <link rel="icon" href="images/lsmark.png">
+  <link rel="stylesheet" href="css/lanshan.css">
+</head>
+<body class="ls-home ls-static">
+  <a class="skip" href="#about">跳到工作室介绍</a>
+  <header id="masthead">
+    <div class="bar">
+      <a class="brand" href="#home"><img src="images/lslogo.png" width="644" height="112" alt="蓝山工作室"></a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a><a href="#about">关于蓝山</a>
+        <a href="#departments">部门介绍</a><a href="#projects">项目图鉴</a><a href="#alumni">毕业去向</a>
+      </nav>
+      <div class="tools">
+        <button id="sound" aria-label="开启背景音乐" aria-pressed="false" title="开启背景音乐">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <a href="#join" class="join-btn">加入我们 <i data-icon="upRight"></i></a>
+        <button class="menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-label="首页" data-scene="0">
+      <div id="landscape">
+        <div class="panorama">
+          <!-- VSB 图片列表，按场景顺序输出三张图 -->
+          <div id="ls-scenes">
+          <img class="scene in" src="images/lssummit.jpg" alt="身穿白色宇航服的探索者从云端眺望光环下的雪峰" fetchpriority="high" draggable="false">
+          <img class="scene" src="images/lschongqing.jpg" alt="宇航员和白猫在南山遥望重庆，脚下是朝天门码头、来福士与东水门大桥" draggable="false" fetchpriority="low">
+          <img class="scene" src="images/lsorbital.jpg" alt="在地球的环绕轨道上，宇航员走出空间站看日出" draggable="false" fetchpriority="low">
+          </div>
+          <canvas id="orb" aria-hidden="true"></canvas>
+          <div id="markers"></div>
+        </div>
+      </div>
+      <div class="shadow"></div>
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div class="intro">
+        <div class="eyebrow"><i></i>LANSHAN STUDIO</div>
+        <h1 aria-label="蓝山启序 登峰致远"><span><em>蓝山</em>启序</span><span>登峰致远</span></h1>
+        <p class="tagline">我们是重庆邮电大学蓝山工作室，<br>一个潜心技术，深耕开发，结伴成长的学生团队。</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">开始探索 <i data-icon="forward"></i></a>
+          <a class="btn glass" href="#projects"><i data-icon="layers"></i>项目图鉴</a>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="place"><i data-icon="pin"></i>重庆 · 南山<span></span><time id="cqtime"></time></div>
+        <a class="scroll" href="#about" aria-label="向下滚动"><span>SCROLL</span><i data-icon="down"></i></a>
+        <div class="switcher" role="group" aria-label="切换首屏场景">
+          <div class="steps"><b>01</b><div class="step-track">
+            <button data-index="0" aria-label="蓝山之巅" aria-pressed="true"></button>
+            <button data-index="1" aria-label="山城夜航" aria-pressed="false"></button>
+            <button data-index="2" aria-label="地球轨道" aria-pressed="false"></button>
+          </div><small>03</small></div>
+          <button class="round prev" aria-label="上一个场景" data-icon="back"></button>
+          <button class="round next" aria-label="下一个场景" data-icon="forward"></button>
+          <button id="view" aria-label="进入全景探索" aria-pressed="false" title="全景探索" data-icon="expand"></button>
+        </div>
+      </div>
+      <div id="scenic" hidden><span>01 / 03</span><h2></h2></div>
+      <button id="close-view" class="round" data-icon="close" aria-label="退出全景探索" hidden></button>
+      <aside id="dialogue" hidden>
+        <button aria-label="结束对话" class="close" data-icon="close"></button>
+        <strong></strong>
+        <p aria-live="polite"></p>
+        <a href="#departments">认识团队</a><button id="nextLine">再聊一句</button>
+      </aside>
+      <div class="sr-only" id="scene-status" aria-live="polite"></div>
+    </section>
+    <section id="about">
+      <div class="wrap about-grid reveal">
+        <div class="copy">
+          <div class="kicker"><b>01</b> ABOUT US</div>
+          <h2>你好，这里是蓝山</h2>
+          <!-- VSB 单篇正文，保留外层容器 -->
+          <div id="ls-about">
+          <p>蓝山工作室是由重庆邮电大学信息中心/信息化办指导的<span>技术型学生社团</span>，是学校教育数字化转型与智能化升级的重要力量。</p>
+          <p>工作室以“AI 赋能教育，技术服务师生、实践收获成长”为理念，聚焦教育场景下数字化工具、<span>AI智能体研发</span>、应用落地等关键方向，打造 <span>“AI + 教育”</span> 场景化创新实践的育人阵地，既为学校教育数字化转型升级提供技术支撑，也为学生搭建起 <span>“学练创”</span> 一体的成长平台，助力学生在技术实践与服务师生中锤炼本领、成长蜕变。</p>
+          </div>
+          <div class="facts"><div><b>2017</b>成立于重庆</div><div><b>4</b>协作部门</div><div><b>6</b>技术组别</div></div>
+        </div>
+        <figure class="studio-lab">
+          <button id="studio-photo" aria-label="放大工作室协作场景" aria-haspopup="dialog">
+            <img loading="lazy" src="images/lsstudio.jpg" width="1536" height="1024" alt="四位同学在重庆夜色下讨论代码，桌上是正在调试的卫星模型">
+            <span data-icon="expand"></span>
+          </button>
+        </figure>
+      </div>
+    </section>
+    <section id="departments" class="reveal" aria-labelledby="department-title">
+      <div class="section-head wrap">
+        <div><div class="kicker"><b>02</b> OUR TEAM</div><h2 id="department-title">部门介绍</h2></div>
+        <button class="btn glass small-btn" data-quiz><i data-icon="compass"></i>测测适合我的方向</button>
+      </div>
+      <!-- VSB 标题列表，按组别标识匹配星环 -->
+      <div class="ls-feed wrap" id="ls-teams">
+          <div class="ls-team" data-key="product"><h3>产品策划部</h3><p>和同学聊天，把模糊的抱怨变成明确的需求，决定哪件事值得先做。</p><span class="ls-tech">用户研究 / 产品策划 / 内容运营 / 数据分析</span></div>
+          <div class="ls-team" data-key="ui"><h3>UI 设计部</h3><p>从课表的配色到按钮按下的反馈，设计每一个能让人看懂、用得顺手的细节。</p><span class="ls-tech">Figma / 交互设计 / 设计系统 / 视觉动效</span></div>
+          <div class="ls-team" data-key="frontend"><h3>前端组</h3><p>把设计稿变成网页和小程序。课表怎么切换、页面加载有多快，都和前端有关。</p><span class="ls-tech">HTML/CSS / JavaScript / Vue / 工程化</span></div>
+          <div class="ls-team" data-key="backend-java"><h3>后端 Java 组</h3><p>把选课、查课表、找教室这些校园业务写成可靠的接口，让不同设备能查到一致的结果。</p><span class="ls-tech">Java / Spring / MySQL / 服务设计</span></div>
+          <div class="ls-team" data-key="backend-golang"><h3>后端 Go 组</h3><p>用 Go 构建轻量的服务，让很多同学同时查课表、看校园信息时，应用依然流畅。</p><span class="ls-tech">Golang / Gin / Docker / 云原生</span></div>
+          <div class="ls-team" data-key="backend-python"><h3>后端 Python 组</h3><p>用 Python 整理数据、开发接口，也把文本分析和人工智能用到校园服务里。</p><span class="ls-tech">Python / FastAPI / AI / 数据处理</span></div>
+          <div class="ls-team" data-key="operations"><h3>运维组</h3><p>让新版本顺利上线，观察响应时间和错误日志，及时发现影响同学使用的问题。</p><span class="ls-tech">Linux / Docker / Nginx / 监控告警</span></div>
+          <div class="ls-team" data-key="security"><h3>安全组</h3><p>检查产品里的数据使用和权限设置，帮助团队保护每位同学的隐私。</p><span class="ls-tech">安全审计 / 渗透测试 / 漏洞分析 / 应急响应</span></div>
+      </div>
+      <div class="halo-dock">
+        <div class="halo-rig">
+          <div class="light-field" role="group" aria-label="选择组别查看代码">
+            <canvas id="team-halo" role="img" tabindex="0" aria-label="蓝山部门光环，拖动旋转，点击扇区查看代码。左右方向键选择组别，回车打开。"></canvas>
+            <button type="button" class="department" data-file="frontend" aria-haspopup="dialog" aria-controls="team-panel"><small aria-hidden="true"><b>01</b> FRONTEND</small><strong>前端组</strong><i data-icon="upRight" aria-hidden="true"></i></button>
+            <button type="button" class="department" data-file="backend-java" aria-haspopup="dialog" aria-controls="team-panel"><small aria-hidden="true"><b>02</b> JAVA</small><strong>后端 Java 组</strong><i data-icon="upRight" aria-hidden="true"></i></button>
+            <button type="button" class="department" data-file="backend-golang" aria-haspopup="dialog" aria-controls="team-panel"><small aria-hidden="true"><b>03</b> GO</small><strong>后端 Go 组</strong><i data-icon="upRight" aria-hidden="true"></i></button>
+            <button type="button" class="department" data-file="backend-python" aria-haspopup="dialog" aria-controls="team-panel"><small aria-hidden="true"><b>04</b> PYTHON</small><strong>后端 Python 组</strong><i data-icon="upRight" aria-hidden="true"></i></button>
+            <button type="button" class="department" data-file="product" aria-haspopup="dialog" aria-controls="team-panel"><small aria-hidden="true"><b>05</b> PRODUCT</small><strong>产品策划部</strong><i data-icon="upRight" aria-hidden="true"></i></button>
+            <button type="button" class="department" data-file="ui" aria-haspopup="dialog" aria-controls="team-panel"><small aria-hidden="true"><b>06</b> UI DESIGN</small><strong>UI 设计部</strong><i data-icon="upRight" aria-hidden="true"></i></button>
+            <button type="button" class="department" data-file="operations" aria-haspopup="dialog" aria-controls="team-panel"><small aria-hidden="true"><b>07</b> OPERATIONS</small><strong>运维组</strong><i data-icon="upRight" aria-hidden="true"></i></button>
+            <button type="button" class="department" data-file="security" aria-haspopup="dialog" aria-controls="team-panel"><small aria-hidden="true"><b>08</b> SECURITY</small><strong>安全组</strong><i data-icon="upRight" aria-hidden="true"></i></button>
+          </div>
+          <div class="halo-tools" role="group" aria-label="光环控制">
+            <span><i data-icon="rotate"></i>拖动旋转</span><span class="code-tip">点击组别查看代码</span>
+            <button id="halo-zoom" aria-pressed="false">聚焦细节</button>
+            <button id="halo-pause" aria-label="暂停光环" title="暂停光环" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
+            </button>
+            <button id="halo-expand" data-icon="expand" aria-label="放大光环" title="放大光环" aria-pressed="false" aria-haspopup="dialog"></button>
+          </div>
+        </div>
+      </div>
+      <div id="group-text"></div>
+      <div id="code-dock" aria-label="组别代码示例"></div>
+    </section>
+    <section id="projects">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div><div class="kicker"><b>03</b> PROJECTS</div><h2>项目图鉴</h2></div>
+          <div class="filters" aria-label="项目筛选">
+            <button aria-pressed="true" data-filter="all">全部</button>
+            <button aria-pressed="false" data-filter="live">进行中</button>
+            <button aria-pressed="false" data-filter="done">已完成</button>
+          </div>
+        </div>
+        <!-- VSB 标题列表，项目图片与文本均由组件输出 -->
+        <div class="ls-feed" id="ls-projects">
+          <article class="ls-project" data-key="wecqupt" data-state="live">
+            <img src="images/lswecqupt.png" alt="We 重邮应用界面原型" width="1440" height="900" loading="lazy">
+            <h3><a href="content.html">We 重邮</a></h3>
+            <p class="ls-summary">覆盖课表、成绩、考试与空教室查询的校园数字助手。</p>
+            <span class="ls-label">持续服务</span><span class="ls-year">2017—至今</span><span class="ls-owner">研发部 / 产品策划部</span><span class="ls-tech">Java / 微信小程序 / 校园服务</span>
+            <p class="ls-desc">2017 年上线的校园微信小程序，以稳定、直接的方式服务重邮师生日常信息查询。</p><p class="ls-issue">校园信息分散在不同系统，师生完成一次日常查询往往需要在多个入口之间切换。</p><p class="ls-solution">将课表、成绩、考试和空教室等高频服务收拢到微信小程序，用统一的信息结构缩短查询路径。</p>
+          </article>
+          <article class="ls-project" data-key="ai-review" data-state="live">
+            <img src="images/lsaireview.png" alt="AI 智审应用界面原型" width="1440" height="900" loading="lazy">
+            <h3>AI 智审</h3>
+            <p class="ls-summary">利用人工智能辅助内容检查，让审核流程更快速、更清晰。</p>
+            <span class="ls-label">研发中</span><span class="ls-year">2026</span><span class="ls-owner">研发部 / 产品策划部</span><span class="ls-tech">AI / Python / 智能审核</span>
+            <p class="ls-desc">围绕文本理解、风险提示与审核协作打造的智能工具，帮助团队提升内容审查效率并保留人工决策。</p><p class="ls-issue">内容审核需要反复检查文本风险与规范问题，人工流程容易遗漏且沟通成本较高。</p><p class="ls-solution">通过文本理解生成风险提示和修改依据，由人工完成最终判断，形成可追踪的协作流程。</p>
+          </article>
+          <article class="ls-project" data-key="empty-room" data-state="done">
+            <img src="images/lsemptyroom.png" alt="空教室地图应用界面原型" width="1440" height="900" loading="lazy">
+            <h3>空教室地图</h3>
+            <p class="ls-summary">用更直观的方式寻找当下可用的学习空间。</p>
+            <span class="ls-label">已完成</span><span class="ls-year">2023</span><span class="ls-owner">产品策划部 / 研发部</span><span class="ls-tech">Vue / 数据可视化 / API</span>
+            <p class="ls-desc">将教学楼、时间和教室状态组合成清晰的查询体验，降低校园空间信息获取成本。</p><p class="ls-issue">空教室信息以表格形式分散呈现，学生难以快速判断当前位置附近的可用空间。</p><p class="ls-solution">按教学楼、时间和可用状态重新组织信息，并用地图式界面呈现空间关系。</p>
+          </article>
+          <article class="ls-project" data-key="open-data" data-state="live">
+            <img src="images/lsopendata.png" alt="校园开放数据实验应用界面原型" width="1440" height="900" loading="lazy">
+            <h3>校园开放数据实验</h3>
+            <p class="ls-summary">探索课程、空间与校园服务数据的开放表达。</p>
+            <span class="ls-label">实验中</span><span class="ls-year">2026</span><span class="ls-owner">研发部 / UI设计部</span><span class="ls-tech">Python / DataViz / Canvas</span>
+            <p class="ls-desc">面向学习与研究的内部实验项目，用可视化帮助成员理解数据产品的设计与实现。</p><p class="ls-issue">团队需要一个低风险环境探索数据产品、可视化表达和开放接口的协作方式。</p><p class="ls-solution">以校园课程、空间和服务数据为样本，建立数据清洗、接口与可视化实验链路。</p>
+          </article>
+          <article class="ls-project" data-key="newcomer-kit" data-state="done">
+            <img src="images/lsnewcomerkit.png" alt="新生工具箱应用界面原型" width="1440" height="900" loading="lazy">
+            <h3>新生工具箱</h3>
+            <p class="ls-summary">将常用校园入口与新生指南组织成一站式工具。</p>
+            <span class="ls-label">已完成</span><span class="ls-year">2024</span><span class="ls-owner">产品策划部 / 研发部</span><span class="ls-tech">Go / H5 / 内容设计</span>
+            <p class="ls-desc">围绕入学阶段高频任务设计的轻量产品，帮助新生快速熟悉重邮学习与生活。</p><p class="ls-issue">新生入学阶段信息量集中、入口分散，常见问题会在多个群聊中重复出现。</p><p class="ls-solution">按入学任务组织校园入口、办事指南和常见问答，形成轻量的一站式工具。</p>
+          </article>
+          <article class="ls-project" data-key="lab-monitor" data-state="done">
+            <img src="images/lslabmonitor.png" alt="服务监测面板应用界面原型" width="1440" height="900" loading="lazy">
+            <h3>服务监测面板</h3>
+            <p class="ls-summary">集中查看校园服务状态、延迟与异常趋势。</p>
+            <span class="ls-label">已完成</span><span class="ls-year">2025</span><span class="ls-owner">运维及安全部</span><span class="ls-tech">Prometheus / Docker / Go</span>
+            <p class="ls-desc">运维及安全部的工程实践项目，通过轻量面板帮助团队掌握服务健康状态。</p><p class="ls-issue">服务状态分散在日志与不同监控入口中，故障发现和定位依赖人工检查。</p><p class="ls-solution">集中展示可用性、延迟和异常趋势，并为关键服务建立清晰的状态提示。</p>
+          </article>
+        </div>
+        <div class="showcase">
+          <div class="project-list" aria-label="选择体验项目"></div>
+          <div class="showcase-body">
+            <div class="project-story" aria-live="polite"></div>
+            <div class="monitor">
+              <div class="monitor-frame">
+                <div class="demo-head">
+                  <span><i></i> LIVE PREVIEW</span><span class="sweep" aria-hidden="true"></span>
+                  <span class="frame-index"></span>
+                  <button id="full-demo" aria-label="放大应用截图" title="放大应用截图" data-icon="expand"></button>
+                </div>
+                <button class="app-view" aria-haspopup="dialog">
+                  <img src="images/lswecqupt.png" loading="lazy" width="1440" height="900" alt="应用界面原型">
+                </button>
+                <div class="ls-no-image" hidden></div>
+                <div class="frame-base" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="disclaimer ls-archive"><span id="ls-project-note">应用截图为 UI 原型占位图，功能演示使用本地示例数据，项目进度仅供参考。</span><div id="ls-more"><a href="list.html">项目列表<span aria-hidden="true"> ↗</span></a></div></div>
+      </div>
+    </section>
+    <section id="alumni" class="wrap reveal">
+      <div class="section-head">
+        <div><div class="kicker"><b>04</b> ALUMNI</div><h2>毕业去向</h2></div>
+        <p>选择一位同学，查看从重庆出发的航线。</p>
+      </div>
+      <!-- VSB 标题列表，替换整个示例列表，保留 ls-graduates -->
+      <div id="ls-graduates" class="ls-feed">
+        <div class="ls-samples">
+          <div class="ls-graduate" data-team="frontend"><span class="ls-name">林小满</span><span class="ls-team">前端组</span><span class="ls-city">深圳</span><span class="ls-dest">腾讯</span><span class="ls-year">2026年</span><span class="ls-role">前端工程师</span></div>
+          <div class="ls-graduate" data-team="backend-java"><span class="ls-name">陈星野</span><span class="ls-team">后端 Java 组</span><span class="ls-city">杭州</span><span class="ls-dest">阿里巴巴</span><span class="ls-year">2026年</span><span class="ls-role">Java 开发工程师</span></div>
+          <div class="ls-graduate" data-team="backend-golang"><span class="ls-name">江知夏</span><span class="ls-team">后端 Go 组</span><span class="ls-city">北京</span><span class="ls-dest">字节跳动</span><span class="ls-year">2026年</span><span class="ls-role">后端工程师</span></div>
+          <div class="ls-graduate" data-team="backend-python"><span class="ls-name">周云帆</span><span class="ls-team">后端 Python 组</span><span class="ls-city">上海</span><span class="ls-dest">哔哩哔哩</span><span class="ls-year">2025年</span><span class="ls-role">算法工程师</span></div>
+          <div class="ls-graduate" data-team="ui"><span class="ls-name">宋青禾</span><span class="ls-team">UI 设计部</span><span class="ls-city">北京</span><span class="ls-dest">美团</span><span class="ls-year">2025年</span><span class="ls-role">体验设计师</span></div>
+          <div class="ls-graduate" data-team="product"><span class="ls-name">许子墨</span><span class="ls-team">产品策划部</span><span class="ls-city">深圳</span><span class="ls-dest">腾讯</span><span class="ls-year">2025年</span><span class="ls-role">产品经理</span></div>
+          <div class="ls-graduate" data-team="operations"><span class="ls-name">苏南星</span><span class="ls-team">运维组</span><span class="ls-city">杭州</span><span class="ls-dest">网易</span><span class="ls-year">2024年</span><span class="ls-role">运维工程师</span></div>
+          <div class="ls-graduate" data-team="security"><span class="ls-name">程远山</span><span class="ls-team">安全组</span><span class="ls-city">北京</span><span class="ls-dest">百度</span><span class="ls-year">2024年</span><span class="ls-role">安全工程师</span></div>
+          <div class="ls-graduate" data-team="frontend"><span class="ls-name">沈亦宁</span><span class="ls-team">前端组</span><span class="ls-city">上海</span><span class="ls-dest">小红书</span><span class="ls-year">2024年</span><span class="ls-role">前端工程师</span></div>
+          <div class="ls-graduate" data-team="backend-golang"><span class="ls-name">钟其安</span><span class="ls-team">后端 Go 组</span><span class="ls-city">深圳</span><span class="ls-dest">腾讯</span><span class="ls-year">2024年</span><span class="ls-role">后端工程师</span></div>
+          <div class="ls-graduate" data-team="ui"><span class="ls-name">叶书言</span><span class="ls-team">UI 设计部</span><span class="ls-city">广州</span><span class="ls-dest">网易</span><span class="ls-year">2024年</span><span class="ls-role">交互设计师</span></div>
+          <div class="ls-graduate" data-team="backend-java"><span class="ls-name">方泽宇</span><span class="ls-team">后端 Java 组</span><span class="ls-city">北京</span><span class="ls-dest">京东</span><span class="ls-year">2024年</span><span class="ls-role">Java 开发工程师</span></div>
+          <div class="ls-graduate" data-team="product"><span class="ls-name">梁思远</span><span class="ls-team">产品策划部</span><span class="ls-city">杭州</span><span class="ls-dest">阿里巴巴</span><span class="ls-year">2024年</span><span class="ls-role">产品经理</span></div>
+          <div class="ls-graduate" data-team="backend-python"><span class="ls-name">秦明川</span><span class="ls-team">后端 Python 组</span><span class="ls-city">北京</span><span class="ls-dest">百度</span><span class="ls-year">2023年</span><span class="ls-role">算法工程师</span></div>
+          <div class="ls-graduate" data-team="operations"><span class="ls-name">唐芷晴</span><span class="ls-team">运维组</span><span class="ls-city">深圳</span><span class="ls-dest">腾讯</span><span class="ls-year">2023年</span><span class="ls-role">运维工程师</span></div>
+          <div class="ls-graduate" data-team="security"><span class="ls-name">陆鸣谦</span><span class="ls-team">安全组</span><span class="ls-city">杭州</span><span class="ls-dest">蚂蚁集团</span><span class="ls-year">2023年</span><span class="ls-role">安全工程师</span></div>
+          <div class="ls-graduate" data-team="frontend"><span class="ls-name">徐清越</span><span class="ls-team">前端组</span><span class="ls-city">成都</span><span class="ls-dest">字节跳动</span><span class="ls-year">2023年</span><span class="ls-role">前端工程师</span></div>
+          <div class="ls-graduate" data-team="backend-golang"><span class="ls-name">孟知行</span><span class="ls-team">后端 Go 组</span><span class="ls-city">上海</span><span class="ls-dest">哔哩哔哩</span><span class="ls-year">2023年</span><span class="ls-role">后端工程师</span></div>
+          <div class="ls-graduate" data-team="product"><span class="ls-name">邵雨桐</span><span class="ls-team">产品策划部</span><span class="ls-city">北京</span><span class="ls-dest">美团</span><span class="ls-year">2023年</span><span class="ls-role">产品经理</span></div>
+          <div class="ls-graduate" data-team="backend-java"><span class="ls-name">顾安然</span><span class="ls-team">后端 Java 组</span><span class="ls-city">杭州</span><span class="ls-dest">阿里巴巴</span><span class="ls-year">2023年</span><span class="ls-role">Java 开发工程师</span></div>
+        </div>
+      </div>
+      <div id="flight-board"></div>
+      <p id="ls-alumni-note" class="disclaimer">演示名单中的姓名、组别和任职关系均为虚构，不代表蓝山工作室的真实就业情况。</p>
+    </section>
+    <section id="join">
+      <img class="horizon" src="images/lsascent.jpg" alt="" loading="lazy">
+      <div class="wrap reveal">
+        <div class="join-copy">
+          <div class="kicker"><b>05</b> JOIN US</div>
+          <h2>不惧困难，<br>携手攀登</h2>
+          <p><span>带上一个你的创意和想法，</span><span>来和我们一起做有意思的工作。</span></p>
+          <button class="btn primary" data-quiz>寻找我的方向 <i data-icon="upRight"></i></button>
+        </div>
+        <!-- VSB 标题列表，限一条招新资料 -->
+        <div class="join-info" id="ls-join">
+          <h3>蓝山2026秋季交流群</h3>
+          <p>用 QQ 扫码进群，和学长学姐聊聊各组的招新安排。</p>
+          <button class="qr-frame" id="zoom-qr" aria-haspopup="dialog" aria-label="放大招新群二维码">
+            <span class="qr-window"><img src="images/lsqq.png" width="592" height="592" alt="蓝山2026秋季交流群 QQ 二维码"></span>
+            <i></i><i></i><i></i><i></i>
+          </button>
+          <span class="qr-hint">点击二维码放大</span>
+          <div class="group-number"><span>QQ群号 <b id="qq-number">1065475643</b></span><button id="copy-qq">复制群号</button></div>
+          <small>招新时间及报名方式以群内最新通知为准。</small>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="ls-footer"><div class="wrap"><a href="#home" class="brand"><img src="images/lslogo.png" width="644" height="112" alt="蓝山工作室"></a><span>© 2026 LanShan Studio · 重庆邮电大学</span><a href="#home">回到山顶<i data-icon="up"></i></a></div></footer>
+  <dialog id="halo-view" aria-label="蓝山工作室 · 部门光环">
+    <div class="halo-heading"><span>LANSHAN &nbsp; / &nbsp; <b>OUR TEAM</b></span><button id="close-halo" class="round" data-icon="close" aria-label="关闭光环大图"></button></div>
+    <div class="halo-slot"></div>
+    <div class="halo-info" aria-live="polite"></div>
+  </dialog>
+  <dialog id="team-panel" aria-labelledby="team-title">
+    <div class="editor-bar">
+      <span class="lamps" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="workspace-name">lanshan-studio / teams</span>
+      <button id="copy-code">复制代码</button>
+      <button id="enlarge-code" aria-label="放大代码卡片" title="放大代码卡片" aria-haspopup="dialog" data-icon="expand"></button>
+      <button id="close-team" aria-label="关闭代码框" autofocus data-icon="close"></button>
+    </div>
+    <div class="team-workspace">
+      <div class="team-summary">
+        <div class="team-readme" aria-live="polite"></div>
+        <div class="team-switch">
+          <button id="prev-team" aria-label="上一组" data-icon="back"></button>
+          <span><b id="team-counter"></b> / 08</span>
+          <button id="next-team" aria-label="下一组" data-icon="forward"></button>
+        </div>
+      </div>
+      <div class="workbench">
+        <div class="editor-body">
+          <div class="source-area">
+            <div class="editor-tabs"><span id="filename"></span><span id="language"></span></div>
+            <pre class="source" aria-label="代码示例" tabindex="0"><code></code></pre>
+            <div class="terminal">
+              <div class="terminal-bar"><strong>输出预览</strong><button id="run-demo">切换示例</button></div>
+              <div class="result-line" aria-live="polite"><b aria-hidden="true">$</b><samp id="log"></samp></div>
+            </div>
+          </div>
+        </div>
+        <div class="editor-foot"><span><i data-icon="branch"></i> main</span><span id="code-path"></span><span>UTF-8</span></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="detail" aria-labelledby="modal-title"><button class="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
+  <div role="status" id="toast"></div>
+  <script src="js/lanshan.js"></script>
+</body>
+</html>

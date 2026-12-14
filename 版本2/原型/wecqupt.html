@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>We 重邮 · 界面原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:500 16px/1.45 'PingFang SC',sans-serif;color:#172344;background:linear-gradient(130deg,#ebf6ff,#b1d4ff);width:1152px;height:720px;padding:12px;display:grid;gap:13px;grid-template-columns:repeat(3,1fr)}
+article{position:relative;overflow:hidden;background:#f6f9ff;border-radius:21px;border:1px solid white;box-shadow:0 10px 22px #1e49731c}
+header{height:62px;background:white;display:grid;align-items:center;justify-content:center;position:relative;font-size:20px;font-weight:680}
+header:after{content:"•••　◉";display:block;position:absolute;right:14px;padding:4px 10px;border:1px solid #8a9cb941;border-radius:20px;background:#ffffff8f;font:bold 15px/1.35 Arial;letter-spacing:2px}
+header i{position:absolute;left:17px;font-style:normal;font-weight:400;font-size:32px}
+section{margin:12px 14px 0;padding:12px 16px;background:white;border-radius:16px;box-shadow:0 3px 13px #94bdf016}
+h2,h3,p{margin:0}h3{font-size:18px;display:flex;align-items:center;justify-content:space-between}h3 span,small{font-weight:450;font-size:14px;color:#7a8ba4}
+.poster{height:138px;background:linear-gradient(140deg,#f1f9ff 1%,#bbe3ff 64%,#a7d5ff);position:relative;padding:16px}
+.poster svg{position:absolute;right:0;bottom:0}.poster p{margin-top:6px;font-size:14px;color:#50789d}.poster h2{font-size:28px;line-height:1.4;color:#15529e}
+.home header{background:#eaf6ff}.home section:first-of-type{margin-top:-38px;position:relative;z-index:1}
+.lesson{display:flex;align-items:center;position:relative;gap:15px;margin-top:9px;border-radius:10px}
+.lesson small{display:block;font-size:13px}time{display:block;width:56px;color:#325784;font-weight:650;font-size:17px;text-align:center}
+.lesson b{border-left:4px solid #337fff;padding:2px 0 2px 12px;font-size:16px}.lesson em{position:absolute;right:5px;background:#f0f5ff;color:#316cd8;font:normal 13px/1.6 'PingFang SC';padding:2px 9px;border-radius:5px}
+.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px 2px;margin:8px -5px 2px;text-align:center;font-size:14px}
+.shortcuts svg{display:block;margin:0 auto 5px;width:43px;height:43px;padding:9px;border-radius:14px}
+nav{position:absolute;bottom:0;left:0;right:0;height:68px;background:white;display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:13px;color:#92a2b5}nav div:first-child{color:#236ef0}nav svg{display:block;margin:auto}
+svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shortcuts .ico{width:44px;height:44px}
+.week{padding:12px 13px 13px}
+.week h3{font-size:19px;padding:3px 4px 13px}.week h3 span{color:#3578df;padding:5px 11px;border-radius:8px;background:#e3eeff;font-size:13px}
+.calendar{display:grid;grid-template-columns:28px repeat(5,1fr);grid-template-rows:48px repeat(10,46px);gap:5px 4px;grid-auto-flow:column}
+.calendar b,.calendar i{display:grid;place-content:center;text-align:center;font-style:normal;font-size:14px;font-weight:600;line-height:1.45}
+.calendar i{color:#748bb1;font-size:15px}
+.calendar b small{font-size:12px;color:inherit;font-weight:450}.calendar .today{background:#2775ff;color:white;border-radius:9px}
+.calendar p{ text-wrap:balance;padding:8px 4px;border-radius:7px;font-size:14px;font-weight:640;line-height:1.25;overflow:hidden;font-family:"PingFang SC",sans-serif;word-break:break-all}
+.calendar p small{display:block;font-size:12px;margin-top:6px;color:inherit}
+#dates{display:flex;text-align:center;padding:21px 12px 16px;justify-content:space-between;background:white}
+#dates div{padding:8px 10px;display:grid;gap:5px;font-size:20px;font-weight:650}
+#dates div:nth-child(3){color:white;background:#3179ff;border-radius:11px}#dates small{font-size:14px;color:inherit;opacity:.77}
+.select{display:flex;justify-content:space-between;margin:0 16px;padding:14px 4px;color:#46617d;font-size:14px}
+.place{margin-top:0;margin-bottom:12px;padding-bottom:14px}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 1px}.seats b{background:#e6f8f4;color:#168670;text-align:center;border-radius:9px;padding:9px 0;font-size:17px}.seats small{display:block;color:inherit;font-size:13px;margin-top:1px}.seats .busy{background:#f2f4fa;color:#8a96a9}.place h3 span{color:#138d74;font-size:14px}
+</style>
+<article class="home">
+<header>We 重邮</header>
+<div class="poster"><h2>早上好，同学</h2><p>9 月 16 日　星期三</p>
+<svg width="220" height="131" viewBox="0 0 220 131" fill="none">
+<circle cx="174" cy="30" r="18" fill="#fff7ce"/>
+<path d="M0 92 Q40 36 78 66 Q136 18 159 55 L220 15 V131 H0" fill="#8ac2f4"/>
+<path d="M0 91 L64 54 L83 78 114 61 180 87 220 54 V131 H0" fill="#649de6"/>
+<path d="M27 78H202V122H27Z" fill="#fcfcfe"/><path d="M24 80H203L189 69H40Z" fill="#3070c9"/>
+<path d="M92 61h60v52H92Z" fill="#eaf6ff"/><path d="M88 62H155L143 53H99Z" fill="#1d59aa"/>
+<path d="M107 30H136V95H107Z" fill="#fff"/><path d="M104 30H140L122 5Z" fill="#2569c8"/><circle cx="122" cy="42" r="8" fill="#559ae0"/>
+<path d="M122 36V42L126 44" stroke="#fff" stroke-width="2"/>
+<path d="M32 90H93M150 90H201M97 72H144M113 57H128" stroke-width="9" stroke-dasharray="5 4" stroke="#79b5ec"/>
+</svg></div>
+<section><h3>今日课程<span>3 节课　›</span></h3>
+<div class="lesson"><time>08:00<small>09:40</small></time><b>数据结构<small>二教 203</small></b><em>即将开始</em></div>
+<div class="lesson"><time>10:05<small>11:45</small></time><b style="border-color:#32b694">计算机网络<small>三教 405</small></b></div>
+<div class="lesson"><time>14:00<small>15:40</small></time><b style="border-color:#ff9953">大学英语<small>一教 302</small></b></div>
+</section>
+<section><h3>校园服务<span>全部服务　›</span></h3><div class="shortcuts"></div></section>
+<nav></nav>
+</article>
+<article><header><i>‹</i>我的课表</header><div class="week"><h3>第 3 周 ﹀<span>回到本周</span></h3><div class="calendar"></div></div></article>
+<article><header><i>‹</i>空教室查询</header><div id="dates"></div><div class="select"><b>全部教学楼 ﹀</b><b>第 1–2 节 ﹀</b><b>按楼层 ﹀</b></div></article>
+<script>
+const d=document.querySelector.bind(document);
+const paths=['M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14H10M14 14H16M8 17H10','M4 20V11H8V20M11 20V4H15V20M18 20V8H21V20H3','M5 5H19V21H5ZM9 3H15V7H9ZM9 13L11 15L16 10','M3 21H21M5 21V5L16 3V21M16 6H19V21M12 13V14','M4 4H12V20H4ZM12 4H20V20H12ZM7 8H9M15 8H17','M3 5H21V19H3ZM3 10H21M6 15H10','M5 20V9H19V20ZM4 5H20V9H4ZM9 14H15','M12 2L21 6V13L12 22L3 13V6ZM9 11L11 13L16 8','M3 11L12 3L21 11V21H15V14H9V21H3Z','M12 13A5 5 0 1 1 12 3A5 5 0 1 1 12 13ZM4 22Q4 15 12 15Q20 15 20 22'];
+const ico=(i,color='')=>'<svg class="ico" style="color:'+color+';background:'+color+'17" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
+d('.shortcuts').innerHTML=['课表查询','成绩查询','考试安排','空教室','图书借阅','校园卡','快递服务','报修服务'].map((x,i)=>'<div>'+ico(i,['#2574f5','#00a58b','#f98739','#8161e5','#3988ec','#ff7048','#7264ee','#0faf9e'][i])+x+'</div>').join('');
+d('nav').innerHTML=['首页','课表','校园','我的'].map((x,i)=>'<div>'+ico([8,0,4,9][i])+x+'</div>').join('');
+let cal='<i>9月</i>'+Array.from({length:10},(_,n)=>'<i>'+(n+1)+'</i>').join('');
+const colors=[['#dbeaff','#215bbe'],['#d6f3eb','#188069'],['#ffe9d9','#c6632c'],['#e9e1ff','#6849be'],['#ffdfeb','#bd436e']];
+const lessons=['数据结构','计算机网络','大学英语','大学物理','线性代数','体育','离散数学','高等数学','数字电路'];
+const rooms=['二教203','三教405','一教302','四教101','三教308','操场','三教105','二教411','四教311'];
+[[0,3,,6],[,4,5,,8],[0,1,2],[7,,1,6],[4,8,,2]].forEach((list,j)=>{
+ cal+='<b style="grid-column:'+(j+2)+';grid-row:1" class="'+(j===2?'today':'')+'">周'+'一二三四五'[j]+'<small>'+(14+j)+'</small></b>';
+ list.forEach((id,k)=>{const c=colors[id%5];cal+='<p style="grid-column:'+(j+2)+';grid-row:'+(2*k+2)+' / span 2;background:'+c[0]+';color:'+c[1]+'">'+lessons[id]+'<small>'+rooms[id]+'</small></p>'});
+});
+d('.calendar').innerHTML=cal;
+d('#dates').innerHTML=Array.from('一二三四五六日').map((x,n)=>'<div><small>'+x+'</small>'+(n+14)+'</div>').join('');
+[[28,0,36,0,8,15],[0,28,0,16,0,22]].forEach((a,n)=>d('#dates').parentNode.insertAdjacentHTML('beforeend','<section class="place"><h3>第'+'二三'[n]+'教学楼 · 2 层<span>'+a.filter(Boolean).length+' 间可用</span></h3><div class="seats">'+a.map((v,j)=>'<b class="'+(v?'':'busy')+'">'+(201+j)+'<small>'+(v?v+' 空座':'上课中')+'</small></b>').join('')+'</div></section>'))
+</script></html>

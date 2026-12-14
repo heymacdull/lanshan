@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空教室地图 · 第二教学楼</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{--ink:#102e39;--teal:#008466;--line:#e5ebee;--dim:#71828c;color:var(--ink);font:15px/1.45 "PingFang SC","Microsoft YaHei",sans-serif;background:white}
+header,.heading,.tabs,.query,.sort,.row,.floor,.legend,.tools,.search,.nw,.count,.badge{display:flex;align-items:center}
+header{height:72px;border-bottom:1px solid #d7e1e4;gap:24px;padding:0 26px;position:relative;z-index:2}
+header h1{font-size:23px;white-space:nowrap;margin-left:-14px;font-weight:730}
+header .univ{font-weight:550;font-size:16px;border-left:1px solid #dce7e8;padding-left:25px}
+header .clock{font-size:15px;margin-left:auto;color:#526970;display:flex;align-items:center;gap:9px}
+header .clock b{font-family:Arial;font-size:17px;color:var(--ink)}
+header .logo{width:38px;height:38px}
+.avatar{width:36px;height:36px;background:#daf5ec;color:#00755c;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:600}
+i{display:inline-flex;align-items:center;justify-content:center;flex:none}
+i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+main{display:grid;grid-template-columns:318px 1fr;height:calc(100svh - 72px)}
+aside{padding:24px 22px 19px;box-shadow:3px 0 20px #1c3b4520;position:relative;z-index:1;display:flex;flex-direction:column}
+.search{height:44px;border-radius:10px;background:#f2f5f6;padding:0 14px;gap:10px;color:var(--dim)}
+.tabs{margin:17px 0 20px;gap:10px;color:#5f747f}
+.tabs span{padding:8px 10px;flex:1;text-align:center;border-radius:10px;font-size:15px;font-weight:600;border:1px solid var(--line)}
+.tabs span.on{background:#058568;border-color:#058568;color:white}
+.query{gap:10px;line-height:1.4;font-size:17px;margin:3px 0}
+.query b{font-size:20px}
+.query small{border-radius:20px;color:var(--teal);background:#e1f8ef;padding:3px 10px;font-size:13px;font-weight:560}
+.query i{margin-left:auto}
+.count{font-size:14px;color:var(--dim);gap:7px;margin:4px 0 15px}
+.count b{font:700 16px Arial;color:var(--teal)}
+.row{padding:11px 13px;line-height:1.4;border:1px solid var(--line);border-radius:11px;gap:13px;margin-bottom:9px;color:#355564}
+.row div{display:flex;gap:5px;align-items:center}
+.row div b{font-size:18px;font-family:Arial;letter-spacing:.01em}
+.row em{height:9px;width:9px;background:#22b086;border-radius:100%}
+.row:nth-child(3){border-color:#06a680;background:#e3faf1;color:#00775c;box-shadow:0 2px 5px #1ca48113}
+.row.busy{background:#f6f8f9;color:#8c989f;border-color:#f1f5f7}
+.row.busy em{background:#b6c3c9}
+.row i{color:#82939b}
+.row i svg{width:16px;height:16px}
+.row span{margin-left:auto;font-size:15px}
+.row span b{font-family:Arial;font-size:18px;margin-right:6px}
+.legend{margin-top:auto;gap:8px;color:#6b808b;font-size:13px}
+.legend i svg{width:15px;height:15px}
+.location{position:relative;background:#e9eff1;background-image:radial-gradient(#98afbb55 .95px,transparent 1.1px);background-size:19px 19px;overflow:hidden}
+.heading{position:absolute;inset:25px 28px auto;justify-content:space-between;z-index:1}
+h2{font-size:22px;font-weight:700;line-height:1.4;letter-spacing:.02em}
+.heading p{font-size:14px;color:#637880;margin-top:5px}
+.floor{gap:4px;border-radius:12px;background:#fff;padding:5px;box-shadow:0 4px 15px #172f3812;font-size:15px;font-family:Arial;color:#57707d}
+.floor span{display:flex;align-items:center;justify-content:center;width:42px;height:34px;font-weight:600;border-radius:8px}
+.floor span.on{background:#0f3743;color:#fff}
+.map{position:absolute;inset:0;width:100%;height:100%}
+.tools{position:absolute;bottom:21px;right:24px;border-radius:12px;background:white;box-shadow:0 4px 13px #24425619;gap:0}
+.tools i{width:44px;height:44px}
+.tools i+i{border-left:1px solid #e5edf0}
+.badge{position:absolute;bottom:23px;left:26px;background:white;padding:11px 16px;gap:8px;border-radius:12px;font-size:13px;font-weight:530;box-shadow:0 4px 13px #2442560b}
+.badge em{height:12px;width:12px;border-radius:4px;background:#7eddb8;border:1px solid #3cc199}
+.badge em+em{margin-left:9px;background:#cad4dc;border-color:#b8c5cd}
+.badge em+em+em{background:#058568;border-color:#00785e}
+.nw{position:absolute;left:36px;bottom:110px;flex-direction:column;gap:5px;font:700 15px Arial;color:#30505b}
+.nw svg{width:28px;height:36px;transform:rotate(25deg)}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 38 38" class="logo"><path fill="#07876a" d="M0 12 11 6v23L0 35zm27-4 11-6v23l-11 6z"/><path fill="#7bd5b5" d="M13 6 25 12v19l-12-6z"/><path fill="#08765f" stroke="#fff" stroke-width="2" d="M19 25Q8 15 8 11a11 11 0 0 1 22 0q0 4-11 14"/><circle fill="white" cx="19" cy="11" r="4.2"/></svg>
+<h1>空教室地图</h1><div class="univ">重庆邮电大学</div><div class="clock"><i data-i="calendar"></i>今天 · 9 月 18 日　周五　<b>14:00 — 15:40</b><i data-i="down"></i></div><i data-i="save"></i><div class="avatar">周</div>
+</header>
+<main>
+<aside>
+<div class="search"><i data-i="search"></i>搜索教学楼或教室号</div>
+<div class="tabs"><span class="on">二教</span><span>三教</span><span>四教</span></div>
+<div class="query"><b>教室列表</b><small>二层</small><i data-i="filter"></i></div>
+<div class="count"><b>4</b> 间可用　共 <b>87</b> 个空座</div>
+<div id="rooms"></div>
+<div class="legend"><i data-i="clock"></i>数据更新于 13:58</div>
+</aside>
+<div class="location">
+<div class="heading"><div><h2>第二教学楼 · 二层</h2><p>第 5 — 6 节课</p></div>
+<div class="floor"><span>1F</span><span class="on">2F</span><span>3F</span><span>4F</span><span>5F</span></div></div>
+<svg class="map" viewBox="0 0 834 648">
+<defs>
+<filter id="shadow" x="-50%" y="-60%" width="200%" height="250%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#36535b" flood-opacity=".25"/></filter>
+<filter id="badge" x="-40%" y="-60%" width="180%" height="245%"><feDropShadow dx="0" dy="3" stdDeviation="4.5" flood-color="#0e3a47" flood-opacity=".23"/></filter>
+</defs>
+<g id="world"></g>
+</svg>
+<div class="nw">N<svg viewBox="0 0 28 36"><path fill="#2a4b55" d="M14 0 28 36 14 29 0 36z"/><path fill="#97abb3" d="M14 0 28 36 14 29z"/></svg></div>
+<div class="badge"><em></em>可自习<em></em>上课中<em></em>当前选择</div>
+<div class="tools"><i data-i="minus"></i><i data-i="plus"></i><i data-i="center"></i></div>
+</div>
+</main>
+<script>
+const paths={
+  save:'M6 4q0-2 2-2h8q2 0 2 2v18l-6-4-6 4Z',search:'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+  down:'M6 9l6 6 6-6',filter:'M3 6h8m5 0h5M3 17h3m5 0h10M11 6a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M6 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
+  arrow:'M9 6l6 6-6 6',minus:'M5 12h14',plus:'M5 12h14M12 5v14',center:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0'
+};
+const seats=[28,0,36,0,8,15];
+document.getElementById('rooms').innerHTML=seats.map((n,i)=>'<div class="row '+(n?'':'busy')+'"><em></em><div><b>'+(201+i)+'</b>教室</div><span>'+(n?'<b>'+n+'</b>空座':'上课中')+'</span><i data-i="arrow"></i></div>').join('');
+for(const i of document.querySelectorAll('[data-i]'))i.innerHTML='<svg viewBox="0 0 24 24"><path d="'+paths[i.dataset.i]+'"/></svg>';
+// Parallel projection of the two wings of a classroom floor.
+const coord=(x,y,z=0)=>[Math.round((287+x-.83*y)*100)/100,Math.round((140+.48*x+.61*y-z)*100)/100];
+let art='';
+const poly=(points,c,props='')=>{art+='<polygon points="'+points.map(p=>p.join(',')).join(' ')+'" fill="'+c+'" '+props+'/>'};
+function box(x,y,z,w,d,h,p){
+ const P=(i,j,k)=>coord(x+i,y+j,z+k);
+ poly([P(0,d,0),P(w,d,0),P(w,d,h),P(0,d,h)],p[1]);
+ poly([P(w,d,0),P(w,0,0),P(w,0,h),P(w,d,h)],p[2]);
+ poly([P(0,0,h),P(w,0,h),P(w,d,h),P(0,d,h)],p[0]);
+}
+const white=['#fff','#cad7df','#afc0cc'];
+const wall=['#faffff','#dae5e8','#bccad1'];
+const green=['#9ee6ce','#77cbae','#4ab59b'],dark=['#13ab89','#058168','#016954'],grey=['#dde6ed','#bbc9d5','#acbccb'];
+poly([coord(-6,-8),coord(506,-8),coord(506,292),coord(-6,292)],'#9caebc','filter="url(#shadow)"');
+box(-6,-8,-25,512,300,22,['#eef4f7','#b9cbd5','#9cabb6']);
+box(-6,-8,-3,512,300,5,white);
+for(let k=0;k<18;k++)for(let j=0;j<2;j++)box(15+k*26,117+j*25,2,25,24,.5,['#f3f7f9','#e2eaee','#fff']);
+for(const end of [0,1]){
+ for(let i=0;i<7;i++)box((end?454:5)+i*6,123,2,6,38,end?14-i*2:2+i*2,white);
+}
+const labels=[];
+for(let row=0;row<2;row++){
+ for(let col=0;col<3;col++){
+ const k=row*3+col,x=6+col*165,y=row?170:2;
+ const material=k===2?dark:seats[k]?green:grey;
+ const desk=k===2?['#68e2be','#46c6a5','#077960']:seats[k]?['#d9fff3','#97d6bc','#72bc9f']:['#f4f9fc','#c8d5dd','#adbecb'];
+ box(x,y,2,155,110,k===2?11:3,material);
+ const z=k===2?13:5;
+ box(x,y,z,155,4,25,wall);
+ box(x,y,z,4,110,25,wall);
+ box(x+35,y+4,z+7,85,2,15,['#477675','#386662','#396763']);
+ box(x+56,y+11,z,43,8,9,['#f6e6c0','#cfb289','#b6976e']);
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+   const dx=x+13+j*35,dy=y+29+i*19;
+   box(dx+3,dy+8,z,20,6,3,[material[2],material[1],material[2]]);
+   box(dx,dy,z+2,26,9,4,desk);
+ }
+ box(x+151,y,z,4,110,13,wall);
+ box(x,y+106,z,118,4,11,wall);
+ box(x+146,y+106,z,9,4,11,wall);
+ labels.push([...coord(x+77,y+54,z+12),k]);
+ }
+}
+
+for(const [x,y,k] of labels){
+ const on=k===2;
+ art+='<g transform="translate('+x+' '+y+')" filter="url(#badge)">';
+ if(on){
+ art+='<path d="M0 -59c-6-7-17-16-17-27a17 17 0 1 1 34 0c0 11-11 20-17 27Z" fill="#007e64" stroke="#fff" stroke-width="2.5"/><circle cy="-86" r="6" fill="white"/><rect x="-60" y="-52" width="120" height="70" rx="13" fill="#064a42"/><text text-anchor="middle" fill="white" y="-23" font-size="22" font-family="Arial" font-weight="700">203</text><text fill="#a8f9db" text-anchor="middle" font-size="15" y="3">36 个空座</text>';
+ }else{
+ art+='<rect x="-35" y="-17" width="70" height="34" rx="9" fill="#fff"/><circle cx="-22" r="4" fill="'+(seats[k]?'#1eb489':'#92a3b0')+'"/><text x="5" y="7" fill="'+(seats[k]?'#086d59':'#607582')+'" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700">'+(201+k)+'</text>';
+ }
+ art+='</g>';
+}
+document.getElementById('world').innerHTML=art;
+</script>
+</body>
+</html>
